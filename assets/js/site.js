@@ -22,13 +22,3 @@ document.querySelectorAll('[data-onglets]').forEach((zone) => {
   });
   choisir(tabs[0]);
 });
-
-// Démo du programme
-const series = [...document.querySelectorAll('.serie input')];
-series.forEach((s) => s.addEventListener('change', () => {
-  const n = series.filter((x) => x.checked).length;
-  document.querySelector('[data-xp]').textContent = `${n} / ${series.length} séries`;
-  document.querySelector('[data-xp-jauge]').style.width = `${(n / series.length) * 100}%`;
-  document.querySelector('[data-xp-fin]').textContent =
-    n === series.length ? 'Exercice terminé. Même Héraclès hoche la tête.' : n ? 'Bien. La suivante t\'attend.' : 'Coche tes séries, pour voir.';
-}));

@@ -4,7 +4,7 @@ rang:
     - {t: "Reste sous 10 répétitions", d: "Plus la série est longue, plus l'estimation devient floue."}
   faq:
     - {q: "Pourquoi tenir compte du poids de corps ?", r: "Parce que 100 kg au squat ne représentent pas le même exploit à 60 kg et à 100 kg de poids de corps."}
-    - {q: "Mon rang sera-t-il le même dans l'application ?", r: "Pas forcément. Ce simulateur se base sur une seule série et sur des seuils provisoires."}
+    - {q: "Mon rang sera-t-il le même dans l'application ?", r: "Il donne une idée de ton rang de départ. Ensuite, c'est l'XP gagnée à chaque séance qui te fait monter."}
 1rm:
   conseils:
     - {t: "Pars d'une série récente", d: "Une série difficile des deux dernières semaines, arrêtée une ou deux répétitions avant l'échec au plus."}

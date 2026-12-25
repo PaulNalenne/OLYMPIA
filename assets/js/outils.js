@@ -19,19 +19,25 @@ const SEUILS = {
 };
 const FEMME = { couche: 0.6, squat: 0.74, terre: 0.76, militaire: 0.64 }; // référence : 60 kg
 
+// Rang (0 à 6) correspondant à une série, et avancée (0 à 1) vers le suivant
+function force(v) {
+  const max = epley(v.charge, v.reps), ref = v.sexe === 'h' ? 75 : 60;
+  const kg = SEUILS[v.exo].map((s) => s * (v.sexe === 'h' ? 1 : FEMME[v.exo]) * Math.cbrt(ref) * Math.cbrt(v.poids) ** 2);
+  const n = kg.filter((k) => max >= k).length, bas = n ? kg[n - 1] : 0;
+  return { max, kg, n, part: n === 6 ? 0 : (max - bas) / (kg[n] - bas) };
+}
+const lire = (f) => Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, x !== '' && !isNaN(x) ? +x : x]));
+
 const OUTILS = {
   rang(v, f) {
-    const max = epley(v.charge, v.reps), ref = v.sexe === 'h' ? 75 : 60;
-    const kg = SEUILS[v.exo].map((s) => s * (v.sexe === 'h' ? 1 : FEMME[v.exo]) * Math.cbrt(ref) * Math.cbrt(v.poids) ** 2);
-    const n = kg.filter((k) => max >= k).length;
+    const { max, kg, n, part } = force(v);
     const m = [...f.querySelectorAll('[data-rang]')];
     m.forEach((x, i) => { x.hidden = i !== n; });
     const s = (k, t) => { f.querySelector(`[data-r=${k}]`).textContent = t; };
     s('nom', `${m[n].dataset.nom}, ${m[n].dataset.titre}`);
     s('detail', `1RM estimé : ${fr(max, 1)} kg, soit ${fr(max / v.poids, 2)} × ton poids.`);
-    const bas = n ? kg[n - 1] : 0;
-    f.querySelector('[data-r=jauge]').style.width = n === 6 ? '100%' : `${((max - bas) / (kg[n] - bas)) * 100}%`;
-    s('suite', n === 6 ? 'Tu es au sommet. Garde une place à Zeus.' : `Encore ${fr(Math.max(0.5, Math.ceil((kg[n] - max) * 2) / 2), 1)} kg de 1RM pour passer ${m[n + 1].dataset.nom}.`);
+    f.querySelector('[data-r=jauge]').style.width = `${n === 6 ? 100 : part * 100}%`;
+    s('suite', n === 6 ? 'Tu es au sommet. Garde une place à Zeus.' : `Encore ${fr(Math.max(0.5, Math.ceil((kg[n] - max) * 2) / 2), 1)} kg de 1RM pour viser ${m[n + 1].dataset.nom}.`);
   },
   '1rm'(v) {
     const m = epley(v.charge, v.reps);
@@ -84,7 +90,7 @@ document.querySelectorAll('form.outil').forEach((f) => {
       else f.querySelector('[data-r=suite]').textContent = 'Vérifie le champ en rouge : la valeur manque ou sort des limites.';
       return;
     }
-    const v = Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, x !== '' && !isNaN(x) ? +x : x]));
+    const v = lire(f);
     const html = OUTILS[f.dataset.outil](v, f);
     if (sortie) sortie.innerHTML = html;
   };

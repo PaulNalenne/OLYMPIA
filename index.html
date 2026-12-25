@@ -9,32 +9,54 @@ classe: accueil
 <path fill="#4a2bb4" d="M560 620 760 400 850 420 960 300 1040 180H1180L1262 300 1370 400 1430 392 1600 540V620Z"/>
 <path fill="#5a34d6" d="M1110 180H1180L1262 300 1370 400 1430 392 1600 540V620H1040L1150 470 1080 380 1140 280Z"/>
 <path fill="#efeaff" d="M1040 180H1180L1230 254 1190 238 1160 268 1120 236 1080 262 1000 240Z"/>
-<g class="nuage n1" fill="#fff"><path d="M0 60A32 32 0 0 1 40 24 48 48 0 0 1 130 14 38 38 0 0 1 192 60Z" transform="translate(860 90)" opacity=".9"/></g>
+<g class="nuage n1" fill="#fff"><path d="M0 60A32 32 0 0 1 40 24 48 48 0 0 1 130 14 38 38 0 0 1 192 60Z" transform="translate(870 5)" opacity=".9"/></g>
 <g class="nuage n2" fill="#d9d2f2"><path d="M0 60A32 32 0 0 1 40 24 48 48 0 0 1 130 14 38 38 0 0 1 192 60Z" transform="translate(1390 190)"/></g>
 <path fill="#6d45ea" d="M0 540Q260 440 560 530T1120 540 1600 500V620H0Z"/><path fill="#7d58f2" d="M0 590Q400 520 820 585T1600 560V620H0Z"/>
 </svg>
 <div class="large hero-contenu"><div class="hero-texte">
 <h1>Gravis l'Olympe, une série à la fois.</h1>
-<p>OLYMPIA suit tes programmes de muscu, classe tes performances de l'Argile à l'Olympe et te prépare un plan nutrition complet.</p>
-<div class="actions"><a class="btn btn-or" href="#rangs">Découvrir mon rang</a><a class="btn btn-contour" href="#sortie">Bientôt sur iOS et Android</a></div>
-</div><div class="parvis"><svg class="temple" viewBox="-142 -64 284 200" aria-hidden="true">{% include temple.svg %}</svg>{% include kleos.svg pose="barre" %}</div></div>
+<p>Termine ta séance, gagne de l'XP et grimpe les sept rangs. Prends ton assiette en photo, ton plan nutrition se remplit tout seul.</p>
+<div class="actions"><a class="btn btn-or" href="#programmes">Gagner mes premiers XP</a><a class="btn btn-contour" href="#rangs">Découvrir mon rang</a></div>
+</div><div class="parvis"><p class="bulle bulle-hero">Moi, c'est Kléos. On grimpe ?</p><svg class="temple" viewBox="-142 -64 284 200" aria-hidden="true">{% include temple.svg %}</svg>{% include kleos.svg pose="barre" %}</div></div>
 </section>
 <div class="frise" aria-hidden="true"></div>
 
-<section id="programmes" class="bloc"><div class="large deux">
-<div><h2>Ton programme, gravé dans le marbre</h2>
-<p class="chapo">Entre ton programme une fois, exercices, séries et charges. À la salle, tu n'as plus qu'à cocher.</p>
-<ul class="points"><li>Crée tes propres séances ou importe celles que tu suis déjà.</li><li>Retrouve tes charges de la dernière fois, sans fouiller dans tes notes.</li><li>Chaque série validée compte pour ton rang et pour ta salle.</li></ul></div>
-<div class="tel-zone"><div class="tel"><div class="tel-haut"><strong>Poussée, jour 1</strong><span data-xp>0 / 4 séries</span></div><div class="jauge"><i data-xp-jauge></i></div>
+<section class="france" aria-label="Une application française"><div class="large"><svg viewBox="0 0 96 96" aria-hidden="true"><g><path fill="#2b4fd8" d="M4 12H28V18H24V78H28V84H4V78H8V18H4Z"/><path fill="#fff" stroke="#c7bcec" stroke-width="2" d="M36 12H60V18H56V78H60V84H36V78H40V18H36Z"/><path fill="#e23d2d" d="M68 12H92V18H88V78H92V84H68V78H72V18H68Z"/></g><path d="M14 26V70M18 26V70M46 26V70M50 26V70M78 26V70M82 26V70" stroke="#1b1038" stroke-opacity=".18" stroke-width="2"/></svg>
+<p><strong>OLYMPIA est une application française.</strong> La seule en France à réunir ton programme, un système d'XP, des rangs, la guerre des salles et la nutrition par photo.</p></div></section>
+
+<section id="programmes" class="bloc dore"><div class="large">
+<div class="intro"><h2>Finis ta séance, gagne de l'XP</h2>
+<p class="chapo">Entre ton programme une fois. À la salle, coche tes séries : ton XP monte, et ton rang avec. Pas de programme aujourd'hui ? Ajoute simplement ta performance.</p></div>
+<div class="xp" data-xp>
+<div class="onglets" data-onglets><div role="tablist" aria-label="Façon de gagner de l'XP"><button role="tab" id="t-seance" aria-controls="p-seance" aria-selected="true">Ma séance</button><button role="tab" id="t-perf" aria-controls="p-perf" aria-selected="false">Ajouter une perf</button></div>
+<div class="xp-carte" role="tabpanel" id="p-seance" aria-labelledby="t-seance">
+<div class="tel-haut"><strong>Poussée, jour 1</strong><span data-series>0 / 4 séries</span></div>
 <p class="tel-exo">Développé couché</p>
-{% assign series = "60 kg × 10|70 kg × 8|75 kg × 6|80 kg × 4" | split: "|" %}{% for s in series %}<label class="serie"><input type="checkbox"><span>Série {{ forloop.index }}</span><b>{{ s }}</b><i aria-hidden="true"></i></label>{% endfor %}
-<p class="tel-fin" data-xp-fin role="status">Coche tes séries, pour voir.</p></div><p class="petit centre">Aperçu de démonstration</p></div>
+{% assign series = "60 kg × 10|70 kg × 8|75 kg × 6|80 kg × 4" | split: "|" %}{% for s in series %}<label class="serie"><input type="checkbox" autocomplete="off"><span>Série {{ forloop.index }}</span><b>{{ s }}</b><i aria-hidden="true"></i></label>{% endfor %}
+<button type="button" class="btn btn-violet" data-finir disabled>Terminer la séance</button></div>
+<form class="xp-carte" role="tabpanel" id="p-perf" aria-labelledby="t-perf" data-perf hidden>
+<fieldset class="segments"><legend>Sexe</legend><label><input type="radio" name="sexe" value="h" checked><span>Homme</span></label><label><input type="radio" name="sexe" value="f"><span>Femme</span></label></fieldset>
+<label class="champ">Exercice<select name="exo"><option value="couche">Développé couché</option><option value="squat">Squat</option><option value="terre">Soulevé de terre</option><option value="militaire">Développé militaire</option></select></label>
+<div class="trio trio-3"><label class="champ">Ton poids<input type="number" inputmode="decimal" name="poids" value="75" min="30" max="250" step="any" required></label><label class="champ">Charge<input type="number" inputmode="decimal" name="charge" value="80" min="1" max="500" step="any" required></label><label class="champ">Reps<input type="number" inputmode="numeric" name="reps" value="6" min="1" max="15" step="1" required></label></div>
+<p class="petit">Poids en kilos. Plus la charge est lourde pour ton gabarit, plus tu gagnes d'XP.</p>
+<button class="btn btn-violet">Valider ma perf</button></form></div>
+<div class="xp-panneau" data-panneau tabindex="-1" aria-label="Ta progression">
+<div class="xp-medaille">{% for r in site.data.rangs %}<div data-m="{{ forloop.index0 }}" data-nom="{{ r.nom }}" data-titre="{{ r.titre }}"{% unless forloop.index0 == 2 %} hidden{% endunless %}>{% include medaille.svg rang=forloop.index0 %}</div>{% endfor %}</div>
+<div class="xp-infos"><p class="xp-rang" data-xp-rang>Argent I</p><p data-xp-titre>Spartiate</p>
+<div class="jauge jauge-xp"><i data-xp-jauge></i></div><p class="xp-compte"><b data-xp-total>4 720 XP</b><span data-xp-suite></span></p></div>
+<p class="xp-annonce" data-xp-annonce role="status">Coche une série pour lancer la machine.</p>
+<ul class="xp-journal" data-xp-journal></ul>
+</div></div>
+<p class="petit xp-note">Démonstration. Ta progression reste sur cet appareil. <button type="button" class="lien" data-xp-zero>Recommencer</button></p>
+<h3 class="bareme-titre">Tout ce qui rapporte</h3>
+<ul class="bareme">{% for b in site.data.xp.bareme %}<li><b>{{ b.gain }}</b><span>{{ b.action }}</span></li>{% endfor %}</ul>
+<p class="petit">Barème provisoire, il sera ajusté avant la sortie.</p>
 </div></section>
 
 <section id="rangs" class="bloc nuit"><div class="large">
-<div class="intro"><h2>Sept rangs entre toi et les dieux</h2><p class="chapo">Tes performances sont rapportées à ton poids de corps. Un gabarit léger peut donc dépasser un colosse.</p></div>
+<div class="intro"><h2>Sept rangs entre toi et les dieux</h2><p class="chapo">Ta force fixe ton rang de départ, selon ton poids de corps. Ensuite, chaque point d'XP te rapproche du suivant.</p></div>
 <ol class="ascension">{% for r in site.data.rangs %}<li>{% include medaille.svg rang=forloop.index0 %}<strong>{{ r.nom }}</strong><span>{{ r.titre }}</span></li>{% endfor %}</ol>
-<div class="simulateur"><div><h3>Et toi, tu en es où ?</h3><p>Entre ta meilleure série récente. Les seuils sont indicatifs : ceux de l'application seront affinés avant la sortie.</p></div>{% include form-rang.html %}</div>
+<div class="simulateur"><div><h3>Et toi, tu pars d'où ?</h3><p>Entre ta meilleure série récente, puis partage ta carte en story. Les seuils sont indicatifs : ceux de l'application seront affinés avant la sortie.</p></div>{% include form-rang.html %}</div>
 </div></section>
 <div class="frise" aria-hidden="true"></div>
 
@@ -44,6 +66,9 @@ classe: accueil
 {% for a in site.data.arenes %}<div class="arene" role="tabpanel" id="p-{{ a.id }}" aria-labelledby="t-{{ a.id }}"><div><h3>{{ a.titre }}</h3><p>{{ a.texte }}</p></div>
 <ol class="classement">{% for l in a.lignes %}<li{% if l.moi %} class="moi"{% endif %}>{% include medaille.svg rang=l.rang %}<span><strong>{{ l.nom }}</strong>{{ l.detail }}</span><b>{{ l.score }}</b></li>{% endfor %}</ol></div>{% endfor %}</div>
 <p class="petit centre">Classements fictifs, pour l'exemple</p>
+<div class="boss" data-boss>{% include cyclope.svg %}<div><h3>Le monstre de la semaine</h3><p>Chaque lundi, un monstre barre la route de ta salle. Chaque kilo soulevé par ses membres lui retire un point de vie. S'il tombe avant dimanche, tout le monde gagne de l'XP.</p>
+<div class="boss-vie"><span>Cyclope</span><b data-vie>5 000 PV</b></div><div class="jauge jauge-vie"><i data-vie-jauge></i></div>
+<button type="button" class="btn btn-or" data-frapper>Frapper : 100 kg × 10</button><p data-boss-etat role="status">Ta salle l'a presque eu. À toi de finir.</p></div></div>
 </div></section>
 
 <section id="nutrition" class="bloc olive"><div class="large deux deux-inverse">
@@ -55,8 +80,25 @@ classe: accueil
 <div class="barre-macros" aria-hidden="true"><i style="flex:{{ kp }}"></i><i style="flex:{{ kg }}"></i><i style="flex:{{ kl }}"></i></div>
 <ul class="macros"><li><b>{{ r.p }} g</b>protéines</li><li><b>{{ r.g }} g</b>glucides</li><li><b>{{ r.l }} g</b>lipides</li></ul>
 <dl><dt>Matin</dt><dd>{{ r.matin }}</dd><dt>Midi</dt><dd>{{ r.midi }}</dd><dt>Encas</dt><dd>{{ r.snack }}</dd><dt>Soir</dt><dd>{{ r.soir }}</dd></dl></div>{% endfor %}</div>
-<p class="petit">Exemples de journées. Ton plan sera calculé pour toi.</p></div>
+<p class="petit">Exemples de journées. Dans l'application, ton plan sera calculé pour toi.</p></div>
 </div></section>
+
+<section id="photo" class="bloc"><div class="large">
+<div class="intro"><h2>Une photo, et c'est compté</h2><p class="chapo">Prends ton assiette en photo. OLYMPIA reconnaît les aliments, estime les quantités et ajoute tout à ton plan de la journée.</p></div>
+<div class="photo" data-photo>
+<div class="viseur-zone"><div class="viseur" data-viseur>{% for a in site.data.assiettes %}<div data-assiette="{{ a.id }}"{% unless forloop.first %} hidden{% endunless %}>{% include assiette.svg nom=a.id %}</div>{% endfor %}<i class="rayon"></i></div>
+<fieldset class="segments"><legend>Choisis une assiette</legend>{% for a in site.data.assiettes %}<label><input type="radio" name="assiette" value="{{ a.id }}" autocomplete="off"{% if forloop.first %} checked{% endif %}><span>{{ a.nom }}</span></label>{% endfor %}</fieldset>
+<button type="button" class="btn btn-violet" data-declencher>Prendre la photo</button></div>
+<div class="journee"><h3>Ta journée</h3><p class="kcal"><b data-j="kcal">816</b> <span>sur 2 404 kcal</span></p>
+{% assign lignes = "p,Protéines,52,160|g,Glucides,98,270|l,Lipides,24,76" | split: "|" %}{% for x in lignes %}{% assign c = x | split: "," %}<div class="ligne ligne-{{ c[0] }}"><span>{{ c[1] }}</span><span><b data-j="{{ c[0] }}">{{ c[2] }}</b> / {{ c[3] }} g</span><div class="jauge"><i style="width:{{ c[2] | times: 100 | divided_by: c[3] }}%"></i><i data-ajout="{{ c[0] }}"></i></div></div>{% endfor %}
+<div role="status" data-detecte><p class="petit">Petit-déjeuner et encas déjà comptés. Il manque ton déjeuner.</p></div></div></div>
+<p class="petit centre">Démonstration avec des assiettes dessinées. Dans l'application, l'estimation restera modifiable avant l'ajout.</p>
+</div></section>
+
+<section id="kleos" class="bloc ciel"><div class="large deux"><div><h2>Voici Kléos, ton coach</h2>
+<p class="chapo">En grec ancien, <em>kléos</em> désigne la gloire que les héros gagnent par leurs exploits. Le nôtre fête tes records, compte tes séries et s'inquiète quand ta barre prend la poussière.</p>
+<button type="button" class="btn btn-violet" data-parler>Faire parler Kléos</button></div>
+<div class="kleos-parle"><p class="bulle" data-bulle role="status">Ta barre m'a demandé de tes nouvelles.</p>{% include kleos.svg pose="muscle" %}</div></div></section>
 
 <section id="legende" class="bloc"><div class="large">
 <div class="intro"><h2>De quoi revenir demain</h2><p class="chapo">La motivation passe. Une bonne légende, ça se poursuit.</p></div>
@@ -79,4 +121,6 @@ classe: accueil
 <div class="magasin"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#1cc8ff" d="M10 5V59L37 32Z"/><path fill="#5fd35f" d="M10 5 45 24 37 32Z"/><path fill="#ff5a4f" d="M10 59 45 40 37 32Z"/><path fill="#ffc930" d="M45 24 59 32 45 40 37 32Z"/></svg><span>Bientôt disponible sur<strong>Google Play</strong></span></div></div></div>
 {% include kleos.svg pose="salut" %}
 </div></section>
+<script>window.OLYMPIA={xp:{{ site.data.xp | jsonify }},assiettes:{{ site.data.assiettes | jsonify }}}</script>
 <script src="/assets/js/outils.js" defer></script>
+<script src="/assets/js/jeu.js" defer></script>

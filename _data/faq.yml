@@ -1,5 +1,8 @@
 - {q: "Quand sort l'application ?", r: "La date n'est pas encore fixée. Elle sera annoncée en premier sur TikTok et Instagram."}
 - {q: "Sur quels téléphones ?", r: "iPhone et Android. L'application arrivera sur l'App Store et sur Google Play."}
-- {q: "Comment mon rang est-il calculé ?", r: "À partir de tes séries, on estime ta charge maximale, puis on la rapporte à ton poids de corps et à ton sexe. Tu peux déjà essayer avec le simulateur de rang."}
+- {q: "Comment fonctionnent l'XP et les rangs ?", r: "Ta force, rapportée à ton poids de corps, fixe ton rang de départ. Ensuite, chaque série, chaque séance et chaque performance ajoutée rapporte de l'XP, et c'est l'XP qui te fait grimper."}
+- {q: "Et si je ne suis pas de programme ?", r: "Tu peux ajouter une performance directement : l'exercice, la charge et les répétitions. Elle rapporte de l'XP comme le reste."}
+- {q: "Le calcul des calories par photo est-il exact ?", r: "C'est une estimation, car une photo ne montre ni l'huile ni l'épaisseur. Tu pourras corriger les aliments et les quantités avant de les ajouter à ton plan."}
+- {q: "OLYMPIA est-elle vraiment française ?", r: "Oui, l'application est pensée et créée en France, et tout est en français."}
 - {q: "Je débute, est-ce que c'est pour moi ?", r: "Oui. Tout le monde commence à l'Argile, et les premiers rangs sont ceux qui montent le plus vite."}
 - {q: "Le plan nutrition s'adapte-t-il à mon régime ?", r: "Oui, c'est le principe. Tu indiques ton régime alimentaire et ton objectif, et le plan est construit autour."}
