@@ -65,11 +65,12 @@ if (panneau) {
   finir.addEventListener('click', () => {
     if (finie) series.forEach((s) => { s.checked = false; s.disabled = false; });
     else ajouterXP(R.seance, 'Séance terminée');
-    finie = !finie; etatSeance();
+    finie = !finie; etatSeance(); montrer(finie ? panneau : $('#p-seance'), finir);
   });
   $('[data-perf]').addEventListener('submit', (e) => {
     e.preventDefault(); const v = lire(e.target), f = force(v);
     ajouterXP(Math.round(R.perf_min + R.perf_par_rang * (f.n + f.part)), `${e.target.exo.selectedOptions[0].text}, ${fr(v.charge, 1)} kg × ${v.reps}`);
+    montrer(panneau, e.submitter);
   });
   $('[data-xp-zero]').addEventListener('click', () => {
     xp = DEPART; memoire.ecrire(xp); journal.textContent = ''; finie = false;
@@ -78,7 +79,7 @@ if (panneau) {
   });
   addEventListener('olympia-depart', () => {
     xp = memoire.lire(); afficher(); annonce.textContent = 'Voilà ton rang de départ. À toi de grimper.';
-    $('#programmes .xp').scrollIntoView({ block: 'center' }); panneau.focus({ preventScroll: true });
+    panneau.focus({ preventScroll: true }); $('#demo-xp').scrollIntoView();
   });
   etatSeance(); afficher();
 }
@@ -90,11 +91,11 @@ document.querySelectorAll('[data-outil=rang]').forEach((f) => {
     if (!f.reportValidity()) return;
     const { n, part } = force(lire(f));
     memoire.ecrire(n === 6 ? PALIERS[6] : Math.floor(PALIERS[n] + part * (PALIERS[n + 1] - PALIERS[n])));
-    if (panneau) dispatchEvent(new Event('olympia-depart')); else location.href = '/#programmes';
+    if (panneau) dispatchEvent(new Event('olympia-depart')); else location.href = '/#demo-xp';
   });
   $('[data-carte]', f).addEventListener('click', async () => {
     if (!f.reportValidity()) return;
-    etat.textContent = 'Kléos sculpte ta carte…';
+    etat.textContent = 'Kléos sculpte ta carte…'; montrer(etat, f.querySelector('[data-carte]'));
     try {
       const v = lire(f), m = $('[data-rang]:not([hidden])', f);
       const image = await carte(m, `${f.exo.selectedOptions[0].text}, ${fr(v.charge, 1)} kg × ${v.reps}`);
@@ -146,6 +147,7 @@ if (photo) {
   };
   photo.addEventListener('change', preparer);
   bouton.addEventListener('click', () => {
+    montrer(viseur, bouton);
     if (viseur.classList.contains('pris')) { preparer(); return; }
     viseur.classList.add('scan'); bouton.disabled = true; bouton.textContent = 'Analyse en cours';
     minuteur = setTimeout(() => {
@@ -153,7 +155,7 @@ if (photo) {
       a.aliments.forEach((y) => { for (const k of 'pgl') o[k] += y[k]; });
       detecte.innerHTML = `<ul class="aliments">${a.aliments.map((y) => `<li><span>${y.nom}</span><span>${y.poids} g</span><b>${fr(kcal(y))} kcal</b></li>`).join('')}</ul><p class="ajoute">Ajouté à ton plan : ${fr(kcal(o))} kcal.</p>`;
       total(o); viseur.classList.replace('scan', 'pris'); bouton.disabled = false; bouton.textContent = 'Recommencer';
-      ajouterXP(R.repas, 'Repas pris en photo');
+      ajouterXP(R.repas, 'Repas pris en photo'); montrer($('.journee', photo), bouton);
     }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 1500);
   });
   preparer();
@@ -166,6 +168,7 @@ if (boss) {
   const cris = ['Aïe ! 1 000 kg dans les dents.', 'Il recule. Encore !', 'Il cherche ses lunettes. Enfin, sa lunette.', 'Il vacille. Une dernière série !'];
   const maj = () => { $('[data-vie]').textContent = `${fr(vie)} PV`; $('[data-vie-jauge]').style.width = `${vie / 50}%`; boss.classList.toggle('ko', !vie); bouton.textContent = vie ? 'Frapper : 100 kg × 10' : 'Appeler un autre monstre'; };
   bouton.addEventListener('click', () => {
+    if (boss.offsetHeight < innerHeight - 90) montrer(boss); else montrer(etat, $('.boss-vie')); // petit écran : on garde le bouton
     if (!vie) { vie = 5000; etat.textContent = 'Il est revenu. Et il est vexé.'; maj(); return; }
     vie -= 1000; boss.classList.remove('coup'); void boss.offsetWidth; boss.classList.add('coup');
     etat.textContent = vie ? cris[4 - vie / 1000] : `Le Cyclope est à terre ! +${R.boss} XP pour toute la salle.`;
@@ -179,5 +182,8 @@ if (boss) {
 const bulle = $('[data-bulle]');
 if (bulle) {
   const mots = ['Ta barre m\'a demandé de tes nouvelles.', 'Record battu ? Héraclès vient de te suivre.', 'Dors bien. Même Atlas pose le ciel parfois.', 'Le jour des jambes, c\'est aujourd\'hui. L\'oracle l\'a dit.', 'Encore une série. Après, promis, une série.', 'Les brocolis comptent. Je les ai vus dans l\'assiette, hein.'];
-  let i = 0; $('[data-parler]').addEventListener('click', () => { i = (i + 1) % mots.length; bulle.textContent = mots[i]; });
+  let i = 0; 
+  const bouton = $('[data-parler]'), zone = bulle.parentElement;
+  const parler = () => { i = (i + 1) % mots.length; bulle.textContent = mots[i]; montrer(zone, bouton); };
+  bouton.addEventListener('click', parler); zone.addEventListener('click', parler); // toucher Kléos marche aussi
 }
