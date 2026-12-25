@@ -10,6 +10,25 @@ function montrer(cible, bouton) {
   scrollBy({ top: y });
 }
 
+// Les liens du menu s'arrêtent au bon endroit selon l'écran : si la section est plus haute
+// que l'écran, on descend un peu plus pour en montrer davantage (sans jamais cacher son titre).
+function ajusterArrets() {
+  const place = innerHeight - document.querySelector('.entete').offsetHeight;
+  document.querySelectorAll('main > section[id]').forEach((s) => {
+    const marge = parseFloat(getComputedStyle(s).paddingTop) - 28;
+    const plus = Math.max(0, Math.min(s.offsetHeight - place, marge));
+    s.style.scrollMarginTop = `${-Math.round(plus) - 1}px`;
+  });
+}
+ajusterArrets();
+addEventListener('resize', ajusterArrets);
+addEventListener('click', (e) => { if (e.target.closest('a[href*="#"]')) ajusterArrets(); }, true);
+addEventListener('load', async () => { // arrivée depuis une autre page, une fois les polices chargées
+  await document.fonts.ready; ajusterArrets();
+  const cible = location.hash && document.getElementById(location.hash.slice(1));
+  if (cible && scrollY > 0) cible.scrollIntoView({ behavior: 'instant' });
+});
+
 // Menu mobile
 const bouton = document.querySelector('.menu-bouton'), menu = document.getElementById('menu');
 const ouvrir = (o) => { bouton.setAttribute('aria-expanded', o); menu.classList.toggle('ouvert', o); };
