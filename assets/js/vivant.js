@@ -260,8 +260,6 @@ const Kleos = (() => {
       c.dire('non', t.type === 'checkbox' ? 'Coche la case, et c\'est bon.' : t.type === 'email' ? 'Vérifie ton adresse, il manque un bout.' : t.validity.tooShort ? 'Dis-m\'en un peu plus.' : 'Il me manque ton message.');
     }, true);
   });
-  // L'inscription passe par un e-mail tout prêt
-  tous('.sortie a[href^="mailto:"]').forEach((a) => a.addEventListener('click', () => de('.sortie')?.dire('saut', 'Ton e-mail est prêt. Plus qu\'à l\'envoyer !')));
 
   // Les rangs se gravissent : les médailles arrivent une à une, de la plus basse à la plus haute.
   const rangs = tous('.ascension li');
