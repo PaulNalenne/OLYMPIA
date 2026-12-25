@@ -1,0 +1,20 @@
+---
+layout: base
+permalink: /contact/
+title: Contact
+description: "Un problème, une idée, une salle à inscrire ? Écris à l'équipe d'OLYMPIA."
+---
+<section class="outil-tete"><div class="large"><h1>Écris à Kléos</h1><p>Un problème à signaler, une idée, une salle à inscrire ? Prépare ton message ici, puis envoie-le depuis ta boîte mail.</p></div></section><div class="frise" aria-hidden="true"></div>
+<section class="contact"><div class="large">
+<form class="outil" data-contact data-adresse="{{ site.contact }}">
+<fieldset class="segments"><legend>C'est à propos de quoi ?</legend>{% for s in site.data.contact %}<label><input type="radio" name="sujet" value="{{ s.id }}" data-objet="{{ s.objet | escape }}" data-bulle="{{ s.bulle | escape }}" data-aide="{{ s.aide | escape }}"{% if forloop.first %} checked{% endif %}><span>{{ s.nom }}</span></label>{% endfor %}</fieldset>
+<label class="champ" data-probleme>Page concernée <small>Facultatif</small><input type="text" name="page" maxlength="120" placeholder="Exemple : le calculateur de macros"></label>
+<label class="champ">Ton message<textarea name="message" minlength="10" maxlength="1500" required placeholder="{{ site.data.contact[0].aide | escape }}"></textarea></label>
+<label class="accord" data-probleme><input type="checkbox" name="appareil" checked><span>Joindre mon navigateur et la taille de mon écran, pour retrouver le problème plus vite.</span></label>
+<div class="envois"><button class="btn btn-or">Envoyer avec mon appli mail</button><button type="button" class="btn btn-blanc" data-web="gmail">Gmail</button><button type="button" class="btn btn-blanc" data-web="outlook">Outlook</button><button type="button" class="lien" data-copier>Copier le message</button></div>
+<p role="status" data-etat></p>
+<p class="petit">Tu relis avant d'envoyer : rien ne part tout seul et le site ne garde rien. Tu peux aussi écrire directement à <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>.</p>
+</form>
+<div class="contact-kleos"><p class="bulle" data-bulle-contact>{{ site.data.contact[0].bulle }}</p>{% include kleos.svg pose="salut" %}</div>
+</div></section>
+<script src="/assets/js/contact.js" defer></script>

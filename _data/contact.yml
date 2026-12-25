@@ -1,0 +1,6 @@
+# Sujets de la page Contact. bulle = ce que dit Kléos, aide = exemple dans la zone de texte.
+- {id: probleme, nom: "Un problème", objet: "Problème sur le site", bulle: "Un bug ? Montre-moi où, je sors le bouclier.", aide: "Ce que tu faisais, ce qui s'est passé, et ce que tu attendais."}
+- {id: idee, nom: "Une idée", objet: "Une idée pour OLYMPIA", bulle: "Une idée ? Les oracles adorent ça.", aide: "Ce que tu aimerais trouver dans l'application, et pourquoi."}
+- {id: salle, nom: "Ma salle", objet: "Ma salle veut rejoindre OLYMPIA", bulle: "Une nouvelle cité ? Sparte tremble déjà.", aide: "Le nom de ta salle, sa ville, et si tu es membre ou gérant."}
+- {id: partenariat, nom: "Partenariat", objet: "Proposition de partenariat", bulle: "Une alliance ? J'écoute, casque ôté.", aide: "Qui tu es et ce que tu proposes."}
+- {id: autre, nom: "Autre chose", objet: "Message depuis olympiafit.fr", bulle: "Dis-moi tout. Je ne répète rien à Hermès.", aide: "Ton message."}

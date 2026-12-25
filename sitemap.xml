@@ -1,4 +1,4 @@
 ---
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{{ site.url }}/</loc></url><url><loc>{{ site.url }}/outils/</loc></url>{% for o in site.data.outils %}<url><loc>{{ site.url }}{{ o.url }}</loc></url>{% endfor %}<url><loc>{{ site.url }}/mentions-legales/</loc></url><url><loc>{{ site.url }}/confidentialite/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{{ site.url }}/</loc></url><url><loc>{{ site.url }}/outils/</loc></url>{% for o in site.data.outils %}<url><loc>{{ site.url }}{{ o.url }}</loc></url>{% endfor %}<url><loc>{{ site.url }}/contact/</loc></url><url><loc>{{ site.url }}/mentions-legales/</loc></url><url><loc>{{ site.url }}/confidentialite/</loc></url></urlset>
