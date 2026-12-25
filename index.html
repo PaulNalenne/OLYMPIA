@@ -122,5 +122,5 @@ classe: accueil
 {% include coach.html pose="salut" mot="Je garde les portes. Enfin, j'essaie." %}
 </div></section>
 <script>window.OLYMPIA={xp:{{ site.data.xp | jsonify }},assiettes:{{ site.data.assiettes | jsonify }}}</script>
-<script src="/assets/js/outils.js" defer></script>
-<script src="/assets/js/jeu.js" defer></script>
+<script src="/assets/js/outils.js?v={{ site.time | date: '%s' }}" defer></script>
+<script src="/assets/js/jeu.js?v={{ site.time | date: '%s' }}" defer></script>

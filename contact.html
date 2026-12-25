@@ -17,4 +17,4 @@ description: "Un problème, une idée, une salle à inscrire ? Écris à l'équi
 </form>
 {% include coach.html pose="salut" mot=site.data.contact.first.bulle %}
 </div></section>
-<script src="/assets/js/contact.js" defer></script>
+<script src="/assets/js/contact.js?v={{ site.time | date: '%s' }}" defer></script>
