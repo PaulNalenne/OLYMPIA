@@ -1,0 +1,5 @@
+{% assign r = site.data.rangs[include.rang] %}<svg class="medaille" viewBox="0 0 200 200" aria-hidden="true">
+{% if r.niveau == 6 %}<g fill="#ffd95c">{% for a in (0..11) %}<path transform="rotate({{ a | times: 30 }} 100 100)" d="M90 14 100-2 110 14Z"/>{% endfor %}</g>{% endif %}
+<circle cx="100" cy="104" r="88" fill="{{ r.c3 }}"/><circle cx="100" cy="98" r="88" fill="{{ r.c2 }}"/><circle cx="100" cy="98" r="74" fill="#2b1764"/>
+<g transform="translate(100 {% if r.niveau == 0 %}54{% else %}78{% endif %}) scale({% if r.niveau > 2 %}.37{% elsif r.niveau == 0 %}.38{% else %}.4{% endif %})">{% include casque.svg niveau=r.niveau c1=r.c1 c2=r.c2 c3=r.c3 %}</g>
+</svg>

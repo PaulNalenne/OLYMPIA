@@ -1,0 +1,7 @@
+---
+layout: base
+title: Outils de musculation gratuits
+description: "Sept calculateurs gratuits en français : 1RM, rang de force, calories, macros, protéines, masse grasse et disques."
+---
+<section class="outil-tete"><div class="large"><h1>L'atelier d'Héphaïstos</h1><p>Sept calculateurs gratuits pour t'entraîner et manger juste. Sans inscription.</p></div></section><div class="frise" aria-hidden="true"></div>
+<section class="outil-corps"><div class="large"><div class="outils-grille sept">{% for o in site.data.outils %}{% include carte-outil.html o=o %}{% endfor %}</div></div></section>

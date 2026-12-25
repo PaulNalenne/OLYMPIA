@@ -1,0 +1,9 @@
+---
+layout: outil
+permalink: /outils/calories/
+title: "Besoins caloriques"
+description: "Calcule ta dépense énergétique journalière et tes calories pour une sèche, un maintien ou une prise de masse."
+intro: "Combien de calories brûles-tu vraiment en une journée ?"
+---
+<form class="outil" data-outil="calories"><fieldset class="segments"><legend>Sexe</legend><label><input type="radio" name="sexe" value="h" checked><span>Homme</span></label><label><input type="radio" name="sexe" value="f"><span>Femme</span></label></fieldset><div class="trio"><label class="champ">Âge<input type="number" inputmode="decimal" name="age" value="25" min="18" max="90" step="any" required></label><label class="champ">Taille (cm)<input type="number" inputmode="decimal" name="taille" value="178" min="120" max="230" step="any" required></label><label class="champ">Poids (kg)<input type="number" inputmode="decimal" name="poids" value="75" min="30" max="250" step="any" required></label></div><label class="champ">Activité sur la semaine<select name="act"><option value="1.2">Sédentaire, peu ou pas de sport</option><option value="1.375">Légère, 1 à 3 séances</option><option value="1.55" selected>Modérée, 3 à 5 séances</option><option value="1.725">Intense, 6 à 7 séances</option><option value="1.9">Très intense, ou métier physique</option></select></label><div class="resultat" data-sortie aria-live="polite"></div></form>
+<div class="explication"><h2>Comment ça marche</h2><p>On calcule ton métabolisme de base avec l’équation de Mifflin-St Jeor, puis on le multiplie par ton niveau d’activité. La sèche retire 500 kcal et la prise de masse en ajoute 300, sans descendre sous 1 500 kcal pour un homme et 1 200 kcal pour une femme.</p><p>C’est une estimation pour adultes, pas un avis médical. En cas de grossesse, de maladie ou de trouble alimentaire, vois avec un professionnel de santé.</p></div>

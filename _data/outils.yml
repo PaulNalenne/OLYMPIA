@@ -1,0 +1,7 @@
+- {id: rang, url: /outils/rang/, nom: Simulateur de rang, court: "De l'Argile à l'Olympe, où en es-tu ?", icone: casque}
+- {id: 1rm, url: /outils/1rm/, nom: Calculateur de 1RM, court: "Ta charge maximale, sans la tenter.", icone: haltere}
+- {id: disques, url: /outils/disques/, nom: Calculateur de disques, court: "Quoi charger de chaque côté de la barre.", icone: disque}
+- {id: calories, url: /outils/calories/, nom: Besoins caloriques, court: "Ce que tu dépenses en une journée.", icone: flamme}
+- {id: macros, url: /outils/macros/, nom: Calculateur de macros, court: "Protéines, glucides, lipides, en grammes.", icone: amphore}
+- {id: proteines, url: /outils/proteines/, nom: Besoins en protéines, court: "Combien par jour, combien par repas.", icone: oeuf}
+- {id: masse-grasse, url: /outils/masse-grasse/, nom: Taux de masse grasse, court: "Un mètre ruban suffit.", icone: ruban}

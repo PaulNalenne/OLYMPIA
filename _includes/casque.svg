@@ -1,0 +1,15 @@
+<g>
+{% if include.niveau > 0 %}<g>
+{% if include.niveau > 1 %}<path fill="{{ include.c3 }}" d="M-20 6-66-34Q-80-60-58-72-34-78-20-50ZM20 6 66-34Q80-60 58-72 34-78 20-50Z"/>{% endif %}
+<path fill="{{ include.c2 }}" d="M-24 8-40-66Q-34-88-10-84L0-20 10-84Q34-88 40-66L24 8Z"/>
+<path fill="{{ include.c3 }}" d="M0 8V-104L22-74 14 8Z"/><path fill="{{ include.c1 }}" d="M0 8V-104L-22-74-14 8Z"/></g>{% endif %}
+{% if include.niveau > 2 %}<g fill="{{ include.c1 }}"><path d="M-112 118C-140 116-150 100-150 92-140 98-132 98-128 96-152 92-164 74-164 60-152 70-140 74-132 72-156 58-164 34-160 12-148 36-112 40-112 72Z"/><path fill="{{ include.c2 }}" d="M112 118C140 116 150 100 150 92 140 98 132 98 128 96 152 92 164 74 164 60 152 70 140 74 132 72 156 58 164 34 160 12 148 36 112 40 112 72Z"/></g>{% endif %}
+<path fill="{{ include.c1 }}" d="M0 0C-62 0-104 36-104 104V186Q-104 200-94 209L-40 252Q-30 258-30 244V0Z"/>
+<path fill="{{ include.c2 }}" d="M0 0C62 0 104 36 104 104V186Q104 200 94 209L40 252Q30 258 30 244V0Z"/>
+<path fill="{{ include.c1 }}" d="M0 0H-31V110H0Z"/><path fill="{{ include.c2 }}" d="M0 0H31V110H0Z"/>
+<path fill="#1b1038" d="M-84 112Q-84 96-68 99L0 114 68 99Q84 96 84 112C82 146 62 160 38 165Q30 167 30 178V260H-30V178Q-30 167-38 165C-62 160-82 146-84 112Z"/>
+<path fill="{{ include.c3 }}" d="M-104 92 0 58 104 92V112L0 80-104 112Z"/>
+<path fill="{{ include.c1 }}" d="M-14 104H0V190L-19 164Z"/><path fill="{{ include.c3 }}" d="M14 104H0V190L19 164Z"/>
+{% if include.yeux %}<g class="yeux"><ellipse cx="-47" cy="130" rx="23" ry="21" fill="#fff"/><ellipse cx="47" cy="130" rx="23" ry="21" fill="#fff"/><circle cx="-42" cy="132" r="12" fill="#1b1038"/><circle cx="42" cy="132" r="12" fill="#1b1038"/><circle cx="-38" cy="127" r="4.5" fill="#fff"/><circle cx="46" cy="127" r="4.5" fill="#fff"/></g>
+<path d="M-17 216Q0 232 17 216" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>{% endif %}
+</g>
