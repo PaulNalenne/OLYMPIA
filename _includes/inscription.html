@@ -1,0 +1,10 @@
+{% if site.brevo_formulaire and site.brevo_formulaire != "" %}<form class="inscription" action="{{ site.brevo_formulaire }}" method="post">
+<label for="email">Ton adresse e-mail</label>
+<div class="inscription-ligne"><input id="email" type="email" name="EMAIL" autocomplete="email" placeholder="hercule@exemple.fr" required><button class="btn btn-or">Préviens-moi</button></div>
+<label class="accord"><input type="checkbox" required><span>J'accepte de recevoir un e-mail à la sortie d'OLYMPIA et des nouvelles du projet. Je peux me désinscrire à tout moment. <a href="/confidentialite/">En savoir plus</a></span></label>
+<div class="piege" aria-hidden="true"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple">
+</form>{% else %}{% capture corps %}Bonjour Kléos,
+
+Je veux recevoir un e-mail à la sortie d'OLYMPIA et des nouvelles du projet. Je sais que je peux me désinscrire à tout moment.{% endcapture %}<div class="inscription"><div class="inscription-ligne"><a class="btn btn-or" href="mailto:{{ site.contact }}?subject={{ "Préviens-moi à la sortie d'OLYMPIA" | uri_escape }}&amp;body={{ corps | strip | uri_escape }}">Préviens-moi à la sortie</a></div>
+<p class="petit">Le bouton prépare un e-mail, il te reste à l'envoyer. Ton adresse ne sert qu'à te prévenir. <a href="/confidentialite/">En savoir plus</a></p></div>{% endif %}

@@ -166,6 +166,14 @@ dl{display:grid;grid-template-columns:70px 1fr;gap:8px 14px}dt{font-weight:700}d
 .k-biceps{animation:gonfle 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes gonfle{50%{transform:scale(1.16)}}
 @media(max-width:900px){.xp,.photo,.boss,.bareme{grid-template-columns:minmax(0,1fr)}.xp-panneau{order:-1;position:sticky;top:78px;z-index:3;align-self:start;padding:18px;gap:12px 18px;grid-template-columns:96px 1fr;border-radius:22px}.xp-journal{display:none}.xp-annonce{padding:10px 14px;font-size:1rem}.xp-rang{font-size:1.9rem}.jauge-xp{height:20px;margin:6px 0 4px}.xp-panneau .envol{left:56px;top:40px}.boss>div{padding-top:0}.cyclope{max-width:260px}.france .large{align-items:flex-start;gap:18px}.france svg{width:58px}}
 @media(max-width:480px){.xp-carte{padding:20px 16px}.trio.trio-3{grid-template-columns:repeat(3,1fr);gap:8px}.onglets [role=tab]{padding:0 16px}}
+/* inscription et pages de texte */
+.inscription{margin-top:28px;max-width:560px;display:grid;gap:12px}.inscription>label:first-of-type{font-weight:600}
+.inscription-ligne{display:flex;gap:12px;flex-wrap:wrap}.inscription-ligne input{flex:1 1 240px;min-height:54px;font:600 1.1rem var(--police);color:var(--texte);background:#fff;border:0;border-radius:16px;padding:0 18px}
+.accord{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:1rem;line-height:1.4;cursor:pointer}.accord input{width:26px;height:26px;margin:0;accent-color:var(--or)}
+.piege{position:absolute;left:-9999px}.sortie .petit{color:#d9d0ff}
+.texte{padding:56px 0 90px}.texte h2{font-size:2.1rem;margin:44px 0 12px}.texte h2:first-child{margin-top:0}.texte p,.texte li{margin-bottom:10px;max-width:68ch}.texte ul{padding-left:22px}
+.merci{background:var(--violet-f);color:#fff;overflow:hidden;padding-top:64px}.merci .large{align-items:end}.merci .large>div{padding-bottom:64px}.merci .btn{margin-top:26px}.merci .kleos{width:100%;max-width:400px;margin:0 auto}
+.pied-bas{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:36px;padding-top:20px;border-top:2px solid var(--nuit2);color:#c9bdf0;font-size:.98rem}.pied-bas a{padding:6px 0}.pied-bas span{padding:6px 0}
 /* sortie et pied */
 .sortie{position:relative;background:var(--violet-f);color:#fff;overflow:hidden;padding-top:84px}.sortie .large{position:relative;align-items:end}.sortie .large>div{padding-bottom:84px}
 .sortie .reseaux{margin:28px 0 30px}.sortie .kleos{width:100%;max-width:430px;margin:0 auto}
