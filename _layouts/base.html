@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% assign titre = page.title | default: "OLYMPIA Fit - La muscu comme aux Jeux" %}{% assign desc = page.description | default: site.description %}
-<title>{{ titre }}{% if page.url != "/" %} | OLYMPIA Fit{% endif %}</title>
+{% assign titre = page.title | default: "La muscu comme aux Jeux" | prepend: "OLYMPIA - " %}{% assign desc = page.description | default: site.description %}
+<title>{{ titre }}</title>
 <meta name="description" content="{{ desc | escape }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url | remove: 'index.html' }}">
 {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
-<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="OLYMPIA Fit">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="OLYMPIA">
 <meta property="og:title" content="{{ titre | escape }}"><meta property="og:description" content="{{ desc | escape }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url | remove: 'index.html' }}"><meta property="og:image" content="{{ site.url }}/assets/img/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,7 +17,7 @@
 <link rel="preload" href="/assets/fonts/caesar-dressing-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 <script src="/assets/js/site.js" defer></script>
-{% if page.url == "/" %}<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"OLYMPIA Fit","alternateName":["OLYMPIA","olympiafit.fr"],"url":"{{ site.url }}/","inLanguage":"fr"},{"@type":"Organization","name":"OLYMPIA Fit","alternateName":"OLYMPIA","url":"{{ site.url }}/","logo":"{{ site.url }}/assets/img/icone-192.png","sameAs":["{{ site.instagram }}","{{ site.tiktok }}"]}]}</script>
+{% if page.url == "/" %}<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"OLYMPIA","alternateName":"olympiafit.fr","url":"{{ site.url }}/","inLanguage":"fr"},{"@type":"Organization","name":"OLYMPIA","url":"{{ site.url }}/","logo":"{{ site.url }}/assets/img/icone-192.png","sameAs":["{{ site.instagram }}","{{ site.tiktok }}"]}]}</script>
 {% endif %}</head>
 <body class="{{ page.classe }}">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -30,7 +30,7 @@
 </nav></div></header>
 <main id="contenu">{{ content }}</main>
 <footer class="pied"><div class="large">
-<div><a class="marque" href="/"><img src="/assets/img/logo.webp" width="44" height="44" alt="">OLYMPIA</a><p>OLYMPIA Fit, l'application de muscu française qui te fait gravir l'Olympe.</p>{% include reseaux.html %}</div>
+<div><a class="marque" href="/"><img src="/assets/img/logo.webp" width="44" height="44" alt="">OLYMPIA</a><p>OLYMPIA, l'application de muscu française qui te fait gravir l'Olympe.</p>{% include reseaux.html %}</div>
 <nav aria-label="L'application"><h2>L'application</h2><a href="/#programmes">Programme et XP</a><a href="/#rangs">Rangs</a><a href="/#arenes">Compétitions</a><a href="/#nutrition">Nutrition</a></nav>
 <nav aria-label="Outils gratuits"><h2>Outils gratuits</h2>{% for o in site.data.outils %}<a href="{{ o.url }}">{{ o.nom }}</a>{% endfor %}</nav>
 </div><div class="large pied-bas"><span>© {{ site.time | date: "%Y" }} OLYMPIA</span><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/contact/">Contact</a><a href="/contact/?sujet=probleme">Signaler un problème</a></div></footer>
