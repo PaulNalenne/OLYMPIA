@@ -6,7 +6,11 @@ layout: base
 <section class="outil-corps"><div class="large etroit">
 {{ content }}
 <p class="petit">Le calcul se fait dans ton navigateur : aucune donnée n'est envoyée ni enregistrée.</p>
+{% assign cle = page.url | remove: "/outils/" | remove: "/" %}{% assign aide = site.data.aide[cle] %}
+<h2 class="autres">Bien s'en servir</h2><div class="conseils">{% for c in aide.conseils %}<div><h3>{{ c.t }}</h3><p>{{ c.d }}</p></div>{% endfor %}</div>
+<h2 class="autres">Questions fréquentes</h2>{% include faq.html liste=aide.faq %}
 <h2 class="autres">Continuer avec un autre outil</h2>
 <div class="outils-grille">{% for o in site.data.outils %}{% if o.url != page.url %}{% include carte-outil.html o=o %}{% endif %}{% endfor %}</div>
 </div></section>
+<section class="rappel"><div class="large"><div><h2>Bientôt, OLYMPIA fera ces calculs pour toi</h2><p>Suis la création de l'application sur les réseaux.</p>{% include reseaux.html %}</div>{% include kleos.svg pose="salut" %}</div></section>
 <script src="/assets/js/outils.js" defer></script>

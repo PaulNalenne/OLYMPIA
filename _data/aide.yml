@@ -1,0 +1,50 @@
+rang:
+  conseils:
+    - {t: "Choisis une vraie série", d: "Amplitude complète, sans aide du partenaire. Zeus voit les demi-squats."}
+    - {t: "Reste sous 10 répétitions", d: "Plus la série est longue, plus l'estimation devient floue."}
+  faq:
+    - {q: "Pourquoi tenir compte du poids de corps ?", r: "Parce que 100 kg au squat ne représentent pas le même exploit à 60 kg et à 100 kg de poids de corps."}
+    - {q: "Mon rang sera-t-il le même dans l'application ?", r: "Pas forcément. Ce simulateur se base sur une seule série et sur des seuils provisoires."}
+1rm:
+  conseils:
+    - {t: "Pars d'une série récente", d: "Une série difficile des deux dernières semaines, arrêtée une ou deux répétitions avant l'échec au plus."}
+    - {t: "Sers-t'en pour planifier", d: "Autour de 80 % pour travailler la force, autour de 70 % pour accumuler du volume."}
+  faq:
+    - {q: "C'est quoi, le 1RM ?", r: "La charge la plus lourde que tu peux soulever une seule fois avec une technique propre."}
+    - {q: "Faut-il le tester en vrai ?", r: "Rarement. Un vrai maximum fatigue beaucoup et demande un pareur. L'estimation suffit pour construire tes séances."}
+    - {q: "Pourquoi deux formules ?", r: "Elles ne réagissent pas pareil quand les répétitions augmentent. Si elles s'écartent beaucoup, refais le calcul avec une série plus courte."}
+disques:
+  conseils:
+    - {t: "Vérifie ta barre", d: "Le poids est souvent gravé au bout du manchon. Une erreur ici fausse tout le reste."}
+    - {t: "Pense aux micro-disques", d: "Quand ajouter 2,5 kg bloque, une paire de 0,5 kg permet de continuer à progresser."}
+  faq:
+    - {q: "La charge totale comprend-elle la barre ?", r: "Oui. Entre le poids total que tu veux soulever, barre comprise."}
+    - {q: "Et les colliers de serrage ?", r: "Ils ne sont pas comptés. Les pinces à ressort sont légères, mais les colliers de compétition pèsent 2,5 kg chacun."}
+calories:
+  conseils:
+    - {t: "Sois honnête sur l'activité", d: "C'est l'erreur la plus courante. En cas de doute, choisis le niveau du dessous."}
+    - {t: "Ajuste avec la balance", d: "Garde le même apport deux semaines, puis corrige de 100 à 200 kcal selon ton poids moyen."}
+  faq:
+    - {q: "Dois-je ajouter les calories de mes séances ?", r: "Non, le niveau d'activité les compte déjà."}
+    - {q: "Quand refaire le calcul ?", r: "Quand ton poids a bougé d'environ 5 kg ou que ton rythme d'entraînement change."}
+macros:
+  conseils:
+    - {t: "Les protéines d'abord", d: "Atteins ce chiffre chaque jour. Glucides et lipides peuvent varier un peu plus."}
+    - {t: "Garde des glucides", d: "Ce sont eux qui alimentent tes séries lourdes. Les couper trop fort se paie à la salle."}
+  faq:
+    - {q: "Faut-il tomber pile sur les chiffres ?", r: "Non. À 5 ou 10 g près, tu es dans le vrai. La moyenne de la semaine compte plus que chaque repas."}
+    - {q: "Et si je suis végan ou sans gluten ?", r: "Les objectifs restent les mêmes. Seuls les aliments pour y arriver changent."}
+proteines:
+  conseils:
+    - {t: "Répartis sur la journée", d: "Trois à cinq prises régulières sont plus faciles à tenir qu'un seul énorme repas."}
+    - {t: "Varie les sources végétales", d: "Légumineuses, céréales et soja se complètent bien sur une journée."}
+  faq:
+    - {q: "La poudre est-elle obligatoire ?", r: "Non. Elle est pratique, mais des aliments classiques suffisent."}
+    - {q: "Pourquoi en manger plus en sèche ?", r: "Un apport plus haut aide à conserver le muscle quand les calories baissent, et il cale mieux."}
+masse-grasse:
+  conseils:
+    - {t: "Mesure toujours pareil", d: "Le matin à jeun, ruban à plat, sans serrer."}
+    - {t: "Regarde la tendance", d: "Une mesure isolée peut se tromper. Une baisse sur six semaines, beaucoup moins."}
+  faq:
+    - {q: "Pourquoi mesurer le cou ?", r: "Il renseigne sur ta carrure. Sans lui, la formule prendrait un gabarit large pour un gabarit gras."}
+    - {q: "Tous les combien refaire la mesure ?", r: "Toutes les deux à quatre semaines. Avant, la différence se perd dans l'imprécision du ruban."}

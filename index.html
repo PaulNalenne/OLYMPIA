@@ -70,6 +70,8 @@ classe: accueil
 <div class="intro"><h2>Des outils à utiliser dès maintenant</h2><p class="chapo">Gratuits, sans inscription, en attendant l'application.</p></div>
 <div class="outils-grille">{% for o in site.data.outils offset:1 %}{% include carte-outil.html o=o %}{% endfor %}</div></div></section>
 
+<section id="faq" class="bloc"><div class="large etroit"><h2 class="titre-faq">Les questions à l'oracle</h2>{% include faq.html liste=site.data.faq %}</div></section>
+
 <section id="sortie" class="sortie"><div class="etoiles" aria-hidden="true"></div><div class="large deux">
 <div><h2>Les portes de l'Olympe ouvrent bientôt</h2><p class="chapo">L'application est en cours de création. Suis Kléos sur les réseaux pour voir les coulisses et connaître la date de sortie.</p>
 {% include reseaux.html %}
