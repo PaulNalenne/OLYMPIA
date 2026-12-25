@@ -15,6 +15,6 @@ description: "Un problème, une idée, une salle à inscrire ? Écris à l'équi
 <p role="status" data-etat></p>
 <p class="petit">Tu relis avant d'envoyer : rien ne part tout seul et le site ne garde rien. Tu peux aussi écrire directement à <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>.</p>
 </form>
-<div class="contact-kleos"><p class="bulle" data-bulle-contact>{{ site.data.contact[0].bulle }}</p>{% include kleos.svg pose="salut" %}</div>
+{% include coach.html pose="salut" mot=site.data.contact.first.bulle %}
 </div></section>
 <script src="/assets/js/contact.js" defer></script>

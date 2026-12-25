@@ -43,6 +43,7 @@ document.querySelectorAll('[data-onglets]').forEach((zone) => {
     x.setAttribute('aria-selected', x === t);
     x.tabIndex = x === t ? 0 : -1;
     document.getElementById(x.getAttribute('aria-controls')).hidden = x !== t;
+    if (x === t) x.dispatchEvent(new CustomEvent('onglet', { bubbles: true })); // Kléos peut réagir
   });
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => {
