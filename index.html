@@ -16,7 +16,7 @@ classe: accueil
 <div class="large hero-contenu"><div class="hero-texte">
 <h1>Gravis l'Olympe, une série à la fois.</h1>
 <p>Termine ta séance, gagne de l'XP et grimpe les sept rangs. Prends ton assiette en photo, ton plan nutrition se remplit tout seul.</p>
-<div class="actions"><a class="btn btn-or" href="#programmes">Gagner mes premiers XP</a><a class="btn btn-contour" href="#rangs">Découvrir mon rang</a></div>
+<div class="actions"><a class="btn btn-or" href="#demo-xp">Gagner mes premiers XP</a><a class="btn btn-contour" href="#simulateur">Découvrir mon rang</a></div>
 </div><div class="parvis"><p class="bulle bulle-hero">Moi, c'est Kléos. On grimpe ?</p><svg class="temple" viewBox="-142 -64 284 200" aria-hidden="true">{% include temple.svg %}</svg>{% include kleos.svg pose="barre" %}</div></div>
 </section>
 <div class="frise" aria-hidden="true"></div>
@@ -27,7 +27,7 @@ classe: accueil
 <section id="programmes" class="bloc dore"><div class="large">
 <div class="intro"><h2>Finis ta séance, gagne de l'XP</h2>
 <p class="chapo">Entre ton programme une fois. À la salle, coche tes séries : ton XP monte, et ton rang avec. Pas de programme aujourd'hui ? Ajoute simplement ta performance.</p></div>
-<div class="xp" data-xp>
+<div class="xp" id="demo-xp" data-xp>
 <div class="onglets" data-onglets><div role="tablist" aria-label="Façon de gagner de l'XP"><button role="tab" id="t-seance" aria-controls="p-seance" aria-selected="true">Ma séance</button><button role="tab" id="t-perf" aria-controls="p-perf" aria-selected="false">Ajouter une perf</button></div>
 <div class="xp-carte" role="tabpanel" id="p-seance" aria-labelledby="t-seance">
 <div class="tel-haut"><strong>Poussée, jour 1</strong><span data-series>0 / 4 séries</span></div>
@@ -56,7 +56,7 @@ classe: accueil
 <section id="rangs" class="bloc nuit"><div class="large">
 <div class="intro"><h2>Sept rangs entre toi et les dieux</h2><p class="chapo">Ta force fixe ton rang de départ, selon ton poids de corps. Ensuite, chaque point d'XP te rapproche du suivant.</p></div>
 <ol class="ascension">{% for r in site.data.rangs %}<li>{% include medaille.svg rang=forloop.index0 %}<strong>{{ r.nom }}</strong><span>{{ r.titre }}</span></li>{% endfor %}</ol>
-<div class="simulateur"><div><h3>Et toi, tu pars d'où ?</h3><p>Entre ta meilleure série récente, puis partage ta carte en story. Les seuils sont indicatifs : ceux de l'application seront affinés avant la sortie.</p></div>{% include form-rang.html %}</div>
+<div class="simulateur" id="simulateur"><div><h3>Et toi, tu pars d'où ?</h3><p>Entre ta meilleure série récente, puis partage ta carte en story. Les seuils sont indicatifs : ceux de l'application seront affinés avant la sortie.</p></div>{% include form-rang.html %}</div>
 </div></section>
 <div class="frise" aria-hidden="true"></div>
 

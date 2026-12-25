@@ -96,5 +96,8 @@ document.querySelectorAll('form.outil').forEach((f) => {
   };
   f.addEventListener('input', calculer);
   f.addEventListener('submit', (e) => e.preventDefault());
+  f.addEventListener('keydown', (e) => { // « OK » du clavier : on ferme le clavier et on montre le résultat
+    if (e.key === 'Enter' && e.target.matches('input[type=number]')) { e.preventDefault(); e.target.blur(); montrer(f.querySelector('.resultat')); }
+  });
   calculer();
 });

@@ -1,3 +1,15 @@
+// Amène le résultat d'un clic à l'écran, sans bouger la page s'il est déjà visible.
+// Le bouton reste visible aussi quand les deux tiennent à l'écran.
+function montrer(cible, bouton) {
+  const haut = document.querySelector('.entete').getBoundingClientRect().bottom, place = innerHeight - haut;
+  const c = cible.getBoundingClientRect();
+  if (c.top >= haut - 1 && c.bottom <= innerHeight + 1) return;
+  const b = bouton?.getBoundingClientRect() ?? c;
+  const debut = Math.min(c.top, b.top), fin = Math.max(c.bottom, b.bottom);
+  const y = fin - debut <= place - 16 ? debut - haut - (place - (fin - debut)) / 2 : c.top - haut - 12;
+  scrollBy({ top: y });
+}
+
 // Menu mobile
 const bouton = document.querySelector('.menu-bouton'), menu = document.getElementById('menu');
 const ouvrir = (o) => { bouton.setAttribute('aria-expanded', o); menu.classList.toggle('ouvert', o); };
@@ -14,7 +26,10 @@ document.querySelectorAll('[data-onglets]').forEach((zone) => {
     document.getElementById(x.getAttribute('aria-controls')).hidden = x !== t;
   });
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => choisir(t));
+    t.addEventListener('click', () => {
+      choisir(t);
+      montrer(t.closest('.xp') ?? document.getElementById(t.getAttribute('aria-controls')), t);
+    });
     t.addEventListener('keydown', (e) => {
       const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; choisir(n); n.focus(); }
