@@ -1,56 +1,80 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OLYMPIA</title>
+---
+layout: base
+classe: accueil
+---
+<section class="hero">
+<div class="etoiles" aria-hidden="true"></div>
+<svg class="decor" viewBox="0 0 1600 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#35208a" d="M0 420 180 300 330 380 520 210 690 340 880 190 1060 330 1240 230 1420 350 1600 260V620H0Z"/>
+<path fill="#4a2bb4" d="M560 620 760 400 850 420 960 300 1040 180H1180L1262 300 1370 400 1430 392 1600 540V620Z"/>
+<path fill="#5a34d6" d="M1110 180H1180L1262 300 1370 400 1430 392 1600 540V620H1040L1150 470 1080 380 1140 280Z"/>
+<path fill="#efeaff" d="M1040 180H1180L1230 254 1190 238 1160 268 1120 236 1080 262 1000 240Z"/>
+<g class="nuage n1" fill="#fff"><path d="M0 60A32 32 0 0 1 40 24 48 48 0 0 1 130 14 38 38 0 0 1 192 60Z" transform="translate(860 90)" opacity=".9"/></g>
+<g class="nuage n2" fill="#d9d2f2"><path d="M0 60A32 32 0 0 1 40 24 48 48 0 0 1 130 14 38 38 0 0 1 192 60Z" transform="translate(1390 190)"/></g>
+<path fill="#6d45ea" d="M0 540Q260 440 560 530T1120 540 1600 500V620H0Z"/><path fill="#7d58f2" d="M0 590Q400 520 820 585T1600 560V620H0Z"/>
+</svg>
+<div class="large hero-contenu"><div class="hero-texte">
+<h1>Gravis l'Olympe, une série à la fois.</h1>
+<p>OLYMPIA suit tes programmes de muscu, classe tes performances de l'Argile à l'Olympe et te prépare un plan nutrition complet.</p>
+<div class="actions"><a class="btn btn-or" href="#rangs">Découvrir mon rang</a><a class="btn btn-contour" href="#sortie">Bientôt sur iOS et Android</a></div>
+</div><div class="parvis"><svg class="temple" viewBox="-142 -64 284 200" aria-hidden="true">{% include temple.svg %}</svg>{% include kleos.svg pose="barre" %}</div></div>
+</section>
+<div class="frise" aria-hidden="true"></div>
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="/favicon.png">
+<section id="programmes" class="bloc"><div class="large deux">
+<div><h2>Ton programme, gravé dans le marbre</h2>
+<p class="chapo">Entre ton programme une fois, exercices, séries et charges. À la salle, tu n'as plus qu'à cocher.</p>
+<ul class="points"><li>Crée tes propres séances ou importe celles que tu suis déjà.</li><li>Retrouve tes charges de la dernière fois, sans fouiller dans tes notes.</li><li>Chaque série validée compte pour ton rang et pour ta salle.</li></ul></div>
+<div class="tel-zone"><div class="tel"><div class="tel-haut"><strong>Poussée, jour 1</strong><span data-xp>0 / 4 séries</span></div><div class="jauge"><i data-xp-jauge></i></div>
+<p class="tel-exo">Développé couché</p>
+{% assign series = "60 kg × 10|70 kg × 8|75 kg × 6|80 kg × 4" | split: "|" %}{% for s in series %}<label class="serie"><input type="checkbox"><span>Série {{ forloop.index }}</span><b>{{ s }}</b><i aria-hidden="true"></i></label>{% endfor %}
+<p class="tel-fin" data-xp-fin role="status">Coche tes séries, pour voir.</p></div><p class="petit centre">Aperçu de démonstration</p></div>
+</div></section>
 
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<section id="rangs" class="bloc nuit"><div class="large">
+<div class="intro"><h2>Sept rangs entre toi et les dieux</h2><p class="chapo">Tes performances sont rapportées à ton poids de corps. Un gabarit léger peut donc dépasser un colosse.</p></div>
+<ol class="ascension">{% for r in site.data.rangs %}<li>{% include medaille.svg rang=forloop.index0 %}<strong>{{ r.nom }}</strong><span>{{ r.titre }}</span></li>{% endfor %}</ol>
+<div class="simulateur"><div><h3>Et toi, tu en es où ?</h3><p>Entre ta meilleure série récente. Les seuils sont indicatifs : ceux de l'application seront affinés avant la sortie.</p></div>{% include form-rang.html %}</div>
+</div></section>
+<div class="frise" aria-hidden="true"></div>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<section id="arenes" class="bloc"><div class="large">
+<div class="intro"><h2>Trois arènes, un seul but : grimper</h2><p class="chapo">Défie tes potes, défends ta salle, puis vise le classement général.</p></div>
+<div class="onglets" data-onglets><div role="tablist" aria-label="Type de compétition">{% for a in site.data.arenes %}<button role="tab" id="t-{{ a.id }}" aria-controls="p-{{ a.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ a.nom }}</button>{% endfor %}</div>
+{% for a in site.data.arenes %}<div class="arene" role="tabpanel" id="p-{{ a.id }}" aria-labelledby="t-{{ a.id }}"><div><h3>{{ a.titre }}</h3><p>{{ a.texte }}</p></div>
+<ol class="classement">{% for l in a.lignes %}<li{% if l.moi %} class="moi"{% endif %}>{% include medaille.svg rang=l.rang %}<span><strong>{{ l.nom }}</strong>{{ l.detail }}</span><b>{{ l.score }}</b></li>{% endfor %}</ol></div>{% endfor %}</div>
+<p class="petit centre">Classements fictifs, pour l'exemple</p>
+</div></section>
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #080808;
-      color: #f5f2eb;
-      font-family: 'Cormorant Garamond', serif;
-      text-align: center;
-      padding: 25px;
-    }
+<section id="nutrition" class="bloc olive"><div class="large deux deux-inverse">
+<div class="banquet">{% include kleos.svg pose="repas" %}</div>
+<div><h2>Un festin de héros, au gramme près</h2><p class="chapo">Donne ton objectif et ton régime alimentaire. OLYMPIA génère ton plan complet : calories, protéines, glucides, lipides et repas.</p>
+<div class="onglets" data-onglets><div role="tablist" aria-label="Régime alimentaire">{% for r in site.data.regimes %}<button role="tab" id="t-{{ r.id }}" aria-controls="p-{{ r.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ r.nom }}</button>{% endfor %}</div>
+{% for r in site.data.regimes %}{% assign kp = r.p | times: 4 %}{% assign kg = r.g | times: 4 %}{% assign kl = r.l | times: 9 %}{% assign kcal = kp | plus: kg | plus: kl %}<div class="menu-jour" role="tabpanel" id="p-{{ r.id }}" aria-labelledby="t-{{ r.id }}">
+<p class="kcal"><b>{{ kcal | divided_by: 1000 }}&nbsp;{{ kcal | modulo: 1000 }}</b> kcal sur la journée</p>
+<div class="barre-macros" aria-hidden="true"><i style="flex:{{ kp }}"></i><i style="flex:{{ kg }}"></i><i style="flex:{{ kl }}"></i></div>
+<ul class="macros"><li><b>{{ r.p }} g</b>protéines</li><li><b>{{ r.g }} g</b>glucides</li><li><b>{{ r.l }} g</b>lipides</li></ul>
+<dl><dt>Matin</dt><dd>{{ r.matin }}</dd><dt>Midi</dt><dd>{{ r.midi }}</dd><dt>Encas</dt><dd>{{ r.snack }}</dd><dt>Soir</dt><dd>{{ r.soir }}</dd></dl></div>{% endfor %}</div>
+<p class="petit">Exemples de journées. Ton plan sera calculé pour toi.</p></div>
+</div></section>
 
-    h1 {
-      font-size: clamp(25px, 5vw, 55px);
-      font-weight: 400;
-      letter-spacing: 3px;
-      line-height: 1.5;
-      animation: appear 1.5s ease forwards;
-    }
+<section id="legende" class="bloc"><div class="large">
+<div class="intro"><h2>De quoi revenir demain</h2><p class="chapo">La motivation passe. Une bonne légende, ça se poursuit.</p></div>
+<div class="legendes">
+<article class="l-flamme">{% include icone.svg nom="flamme" %}<h3>La Flamme olympique</h3><p>Elle s'allume à ta première séance et grandit chaque semaine où tu tiens ton objectif. Les jours de repos prévus ne l'éteignent pas.</p></article>
+<article class="l-travaux">{% include icone.svg nom="parchemin" %}<h3>Les 12 Travaux</h3><p>Douze défis inspirés d'Héraclès, du lion de Némée à Cerbère. Chaque travail accompli débloque une récompense pour ton profil.</p></article>
+<article class="l-dieu">{% include icone.svg nom="eclair" %}<h3>Ton dieu protecteur</h3><p>Zeus pour la force, Arès pour le volume, Hermès pour le cardio, Athéna pour l'équilibre. Il donne le ton de tes défis.</p></article>
+</div></div></section>
 
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  </style>
-</head>
+<section id="outils" class="bloc lilas"><div class="large">
+<div class="intro"><h2>Des outils à utiliser dès maintenant</h2><p class="chapo">Gratuits, sans inscription, en attendant l'application.</p></div>
+<div class="outils-grille">{% for o in site.data.outils offset:1 %}{% include carte-outil.html o=o %}{% endfor %}</div></div></section>
 
-<body>
-  <h1>Quelque chose de grand se prépare.</h1>
-</body>
-</html>
+<section id="sortie" class="sortie"><div class="etoiles" aria-hidden="true"></div><div class="large deux">
+<div><h2>Les portes de l'Olympe ouvrent bientôt</h2><p class="chapo">L'application est en cours de création. Suis Kléos sur les réseaux pour voir les coulisses et connaître la date de sortie.</p>
+{% include reseaux.html %}
+<div class="magasins"><div class="magasin"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M43 4Q43 12 38 17 33 21 28 20 28 13 33 8 38 4 43 4ZM53 45Q47 60 39 60 36 60 32 58 28 58 25 60 18 61 11 46 4 28 14 21 20 17 27 21 32 23 36 21 46 16 53 25 44 31 46 38 48 43 53 45Z"/></svg><span>Bientôt disponible sur<strong>App Store</strong></span></div>
+<div class="magasin"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#1cc8ff" d="M10 5V59L37 32Z"/><path fill="#5fd35f" d="M10 5 45 24 37 32Z"/><path fill="#ff5a4f" d="M10 59 45 40 37 32Z"/><path fill="#ffc930" d="M45 24 59 32 45 40 37 32Z"/></svg><span>Bientôt disponible sur<strong>Google Play</strong></span></div></div></div>
+{% include kleos.svg pose="salut" %}
+</div></section>
+<script src="/assets/js/outils.js" defer></script>

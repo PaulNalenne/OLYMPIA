@@ -1,0 +1,31 @@
+<svg class="kleos kleos-{{ include.pose }}" viewBox="{% if include.pose == "barre" %}-70 0 620{% else %}0 0 480{% endif %} 640" role="img" aria-label="Kléos, la mascotte d'OLYMPIA, un petit hoplite au casque doré">
+<ellipse cx="240" cy="618" rx="130" ry="16" fill="#0f0726" opacity=".35"/>
+<path fill="#c9301c" d="M176 372Q128 480 118 584 150 600 184 584L296 584Q330 600 362 584 352 480 304 372Z"/>
+<g stroke="#e9a06c" stroke-width="42" stroke-linecap="round"><path d="M206 520V580"/><path d="M274 520V580"/></g>
+<path fill="#8a4a22" d="M176 588H226Q234 588 234 598V612H168Q164 594 176 588ZM254 588H304Q316 594 312 612H246V598Q246 588 254 588Z"/>
+<g stroke="#8a4a22" stroke-width="8"><path d="M184 568H228"/><path d="M252 568H296"/></g>
+{% if include.pose == "barre" %}<g class="k-barre">
+<path d="M180 402 62 356 42 226M300 402 418 356 438 226" fill="none" stroke="#e9a06c" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-66" y="196" width="612" height="14" rx="7" fill="#7c86a3"/>
+<g fill="#ff5a45"><rect x="-50" y="136" width="26" height="134" rx="8"/><rect x="504" y="136" width="26" height="134" rx="8"/></g>
+<g fill="#c9301c"><rect x="-37" y="136" width="13" height="134" rx="6"/><rect x="504" y="136" width="13" height="134" rx="6"/></g>
+<g fill="#ffbf1f"><rect x="-18" y="160" width="18" height="86" rx="7"/><rect x="480" y="160" width="18" height="86" rx="7"/></g>
+<g fill="#f4b382"><rect x="18" y="180" width="50" height="46" rx="21"/><rect x="412" y="180" width="50" height="46" rx="21"/></g></g>
+{% elsif include.pose == "salut" %}
+<path d="M178 404 116 470 152 508" fill="none" stroke="#e9a06c" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="k-main"><path d="M302 402 386 350 420 262" fill="none" stroke="#e9a06c" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><circle cx="424" cy="246" r="27" fill="#f4b382"/><path d="M412 232 404 206M426 226V196M440 232 450 206" stroke="#f4b382" stroke-width="13" stroke-linecap="round"/></g>
+{% endif %}
+<path fill="#5a34d6" d="M166 398Q168 366 204 364H276Q312 366 314 398L306 486H174Z"/>
+<path fill="#ffbf1f" d="M178 396Q180 376 206 374H240V474H184Z"/><path fill="#ff9d14" d="M302 396Q300 376 274 374H240V474H296Z"/>
+<path d="M202 410Q222 428 240 412 258 428 278 410M240 416V462M222 442H258" fill="none" stroke="#d96f00" stroke-width="6" stroke-linecap="round"/>
+<path fill="#7a4424" d="M172 474H308V494H172Z"/><circle cx="240" cy="484" r="13" fill="#ffe68a"/>
+<g fill="#a35f33"><path d="M172 494H202V536Q187 546 172 536ZM206 494H237V542Q221 552 206 542ZM243 494H274V542Q259 552 243 542ZM278 494H308V536Q293 546 278 536Z"/></g>
+{% if include.pose == "repas" %}
+<path d="M178 406 118 456 168 486M302 406 362 456 312 486" fill="none" stroke="#e9a06c" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+<g><path fill="#fff" d="M122 470H358Q344 536 240 538 136 536 122 470Z"/><path fill="#d9d2f2" d="M122 470H358L354 486H126Z"/><path d="M150 504 164 494 178 504 192 494 206 504 220 494 234 504 248 494 262 504 276 494 290 504 304 494 318 504 330 496" fill="none" stroke="#5a34d6" stroke-width="6"/>
+<circle cx="172" cy="450" r="26" fill="#e23d2d"/><path d="M172 426Q176 412 188 410" stroke="#7a4424" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path fill="#6fae2b" d="M212 472Q200 424 236 424 246 400 268 420 296 420 288 472Z"/><ellipse cx="316" cy="450" rx="24" ry="28" fill="#fff4dc"/><ellipse cx="200" cy="462" rx="14" ry="18" fill="#7b2fb8"/></g>
+<circle cx="136" cy="482" r="21" fill="#f4b382"/><circle cx="344" cy="482" r="21" fill="#f4b382"/>
+{% elsif include.pose == "salut" %}<circle cx="164" cy="498" r="24" fill="#f4b382"/>{% endif %}
+<g class="k-tete" transform="translate(240 136) scale(1.02)">{% include casque.svg niveau=3 c1="#ffe07a" c2="#ffb01f" c3="#ff7a1a" yeux=true %}</g>
+</svg>

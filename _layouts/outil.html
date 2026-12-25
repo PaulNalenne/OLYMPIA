@@ -1,0 +1,12 @@
+---
+layout: base
+---
+<section class="outil-tete"><div class="large"><a class="retour" href="/outils/">Tous les outils</a><h1>{{ page.title }}</h1><p>{{ page.intro }}</p></div></section>
+<div class="frise" aria-hidden="true"></div>
+<section class="outil-corps"><div class="large etroit">
+{{ content }}
+<p class="petit">Le calcul se fait dans ton navigateur : aucune donnée n'est envoyée ni enregistrée.</p>
+<h2 class="autres">Continuer avec un autre outil</h2>
+<div class="outils-grille">{% for o in site.data.outils %}{% if o.url != page.url %}{% include carte-outil.html o=o %}{% endif %}{% endfor %}</div>
+</div></section>
+<script src="/assets/js/outils.js" defer></script>

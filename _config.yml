@@ -1,0 +1,8 @@
+title: OLYMPIA
+url: https://olympiafit.fr
+lang: fr
+description: "OLYMPIA, l'application de musculation inspirée de la Grèce antique : programmes, rangs, compétitions entre salles et plan nutrition."
+tiktok: https://www.tiktok.com/@olympiafit.fr
+instagram: https://www.instagram.com/olympiafit.fr/
+pseudo: "@olympiafit.fr"
+exclude: [README.md, vendor, Gemfile, Gemfile.lock]

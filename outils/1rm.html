@@ -1,0 +1,9 @@
+---
+layout: outil
+permalink: /outils/1rm/
+title: "Calculateur de 1RM"
+description: "Calcule ta répétition maximale (1RM) au développé couché, squat ou soulevé de terre et tes charges de travail."
+intro: "Estime ta charge maximale à partir d’une série normale, sans te mettre sous une barre trop lourde."
+---
+<form class="outil" data-outil="1rm"><div class="trio"><label class="champ">Charge (kg)<input type="number" inputmode="decimal" name="charge" value="80" min="1" max="500" step="any" required></label><label class="champ">Répétitions<input type="number" inputmode="numeric" name="reps" value="6" min="1" max="15" step="1" required></label></div><div class="resultat" data-sortie aria-live="polite"></div></form>
+<div class="explication"><h2>Comment ça marche</h2><p>Le résultat principal utilise la formule d’Epley : charge × (1 + répétitions ÷ 30). La formule de Brzycki sert de contrôle. L’estimation est la plus fiable entre 2 et 10 répétitions, sur une série proche de l’échec.</p></div>

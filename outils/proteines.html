@@ -1,0 +1,9 @@
+---
+layout: outil
+permalink: /outils/proteines/
+title: "Besoins en protéines"
+description: "Combien de protéines par jour pour la musculation ? Calcule ton apport selon ton poids et ton objectif."
+intro: "Combien par jour, et combien par repas."
+---
+<form class="outil" data-outil="proteines"><fieldset class="segments"><legend>Objectif</legend><label><input type="radio" name="obj" value="seche"><span>Sèche</span></label><label><input type="radio" name="obj" value="maintien" checked><span>Maintien</span></label><label><input type="radio" name="obj" value="masse"><span>Prise de masse</span></label></fieldset><div class="trio"><label class="champ">Poids (kg)<input type="number" inputmode="decimal" name="poids" value="75" min="30" max="250" step="any" required></label><label class="champ">Repas par jour<select name="repas"><option>3</option><option selected>4</option><option>5</option></select></label></div><div class="resultat" data-sortie aria-live="polite"></div></form>
+<div class="explication"><h2>Comment ça marche</h2><p>Fourchettes utilisées, par kilo de poids de corps : 1,2 à 1,6 g en maintien, 1,6 à 2,2 g en prise de masse, 1,8 à 2,4 g en sèche.</p><p>C’est une estimation pour adultes, pas un avis médical. En cas de grossesse, de maladie ou de trouble alimentaire, vois avec un professionnel de santé.</p></div>

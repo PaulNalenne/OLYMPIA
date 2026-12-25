@@ -1,0 +1,15 @@
+---
+layout: outil
+permalink: /outils/disques/
+title: "Calculateur de disques"
+description: "Quels disques charger de chaque côté de la barre pour atteindre ta charge ? Calculateur gratuit en kilos."
+intro: "Annonce ta charge, on te dit quoi mettre de chaque côté."
+---
+<form class="outil" data-outil="disques"><div class="trio"><label class="champ">Charge totale (kg)<input type="number" inputmode="decimal" name="charge" value="100" min="5" max="500" step="any" required></label><label class="champ">Barre<select name="barre"><option value="20">20 kg, olympique</option><option value="15">15 kg, femme</option><option value="10">10 kg, technique</option></select></label></div><fieldset class="segments"><legend>Disques disponibles dans ta salle</legend><label><input type="checkbox" name="d" value="25" checked><span>25</span></label>
+<label><input type="checkbox" name="d" value="20" checked><span>20</span></label>
+<label><input type="checkbox" name="d" value="15" checked><span>15</span></label>
+<label><input type="checkbox" name="d" value="10" checked><span>10</span></label>
+<label><input type="checkbox" name="d" value="5" checked><span>5</span></label>
+<label><input type="checkbox" name="d" value="2.5" checked><span>2,5</span></label>
+<label><input type="checkbox" name="d" value="1.25" checked><span>1,25</span></label></fieldset><div class="resultat" data-sortie aria-live="polite"></div></form>
+<div class="explication"><h2>Comment ça marche</h2><p>On retire le poids de la barre, on divise par deux, puis on charge les disques du plus lourd au plus léger. Si la charge exacte est impossible avec tes disques, on affiche la plus proche en dessous.</p></div>
