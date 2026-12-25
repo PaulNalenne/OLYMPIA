@@ -107,6 +107,13 @@ dl{display:grid;grid-template-columns:70px 1fr;gap:8px 14px}dt{font-weight:900}d
 .outil-tete{background:var(--nuit);color:#fff;padding:56px 0 60px}.outil-tete p{font-size:1.2rem;margin:12px 0 0;max-width:56ch}.outil-tete .btn{margin-top:26px}.retour{display:inline-block;padding:8px 0;margin-bottom:10px;color:var(--or);font-weight:800}
 .outil-corps{padding:56px 0 90px;background:var(--lilas)}.outil-corps .resultat{background:var(--lilas)}.outil-corps .petit{margin-top:18px}
 .explication{margin-top:40px;display:grid;gap:12px}.explication h2,.autres{font-size:1.8rem}.autres{margin:48px 0 18px}
+.d0-5{background:#8d98b3;height:40px}
+.titre-faq{margin-bottom:28px}.faq{display:grid;gap:12px}.faq details{background:#fff;border:2px solid var(--trait);border-bottom-width:5px;border-radius:18px}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 20px;font-weight:800;font-size:1.1rem}.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font:400 1.8rem/1 "Lilita One";color:var(--violet)}.faq [open] summary:after{content:"\2013"}.faq details p{padding:0 20px 18px}
+.conseils{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}.conseils div{background:#e0d6ff;border-radius:22px;padding:22px}.conseils h3{font-size:1.3rem;margin-bottom:8px}
+.rappel{background:var(--violet-f);color:#fff;overflow:hidden}.rappel .large{display:grid;grid-template-columns:1fr 260px;gap:32px;align-items:end}.rappel .large>div{padding:64px 0}.rappel p{margin:12px 0 24px;font-size:1.15rem}.rappel .kleos{margin-top:32px}
+@media(max-width:700px){.rappel .large{grid-template-columns:1fr}.rappel .large>div{padding-bottom:0}.rappel .kleos{width:220px;margin:0 auto}}
 /* sortie et pied */
 .sortie{position:relative;background:var(--violet-f);color:#fff;overflow:hidden;padding-top:84px}.sortie .large{position:relative;align-items:end}.sortie .large>div{padding-bottom:84px}
 .sortie .reseaux{margin:28px 0 30px}.sortie .kleos{width:100%;max-width:430px;margin:0 auto}
