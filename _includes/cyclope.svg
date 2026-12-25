@@ -1,0 +1,10 @@
+<svg class="cyclope" viewBox="20 0 380 340" role="img" aria-label="Un cyclope violet à la mine boudeuse, massue à la main">
+<g transform="translate(40 -4)"><path fill="#7a4424" d="M300 150Q350 60 326 30 296 8 272 40 268 90 286 150Z"/><g fill="#d9d2f2"><path d="M330 40 352 34 334 58ZM270 60 250 62 270 78ZM334 84 354 88 330 100Z"/></g>
+</g><path fill="#2ba38d" d="M44 340Q40 236 108 220H250Q316 236 314 340Z"/><path d="M276 290Q356 270 336 172" fill="none" stroke="#3fc4aa" stroke-width="50" stroke-linecap="round"/><circle cx="334" cy="152" r="30" fill="#56dcc1"/>
+<path fill="#7a4424" d="M98 232 246 340H188L70 262Z"/>
+<path fill="#f7f0dc" d="M160 48Q158 14 180 0 202 14 200 48Z"/>
+<path fill="#3fc4aa" d="M72 128Q74 38 180 36 286 38 288 128 292 244 180 248 68 244 72 128Z"/><path fill="#2ba38d" d="M72 128Q56 110 48 132 46 160 74 162ZM288 128Q304 110 312 132 314 160 286 162Z"/>
+<g class="c-oeil"><circle cx="180" cy="122" r="48" fill="#fff"/><circle cx="180" cy="128" r="25" fill="#ff7a1a"/><circle cx="180" cy="128" r="14" fill="#1b1038"/><circle cx="188" cy="120" r="6" fill="#fff"/></g>
+<path class="c-ko" d="M152 96 208 150M208 96 152 150" stroke="#1b1038" stroke-width="14" stroke-linecap="round"/>
+<path fill="#1f7f6c" d="M118 74Q180 92 242 74L236 96Q180 106 124 96Z"/>
+<path fill="#1b1038" d="M126 206Q180 184 234 206 226 226 180 226 134 226 126 206Z"/><path fill="#fff" d="M146 200 158 197 154 214ZM202 197 214 200 206 214Z"/></svg>

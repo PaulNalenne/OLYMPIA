@@ -7,4 +7,6 @@
 <div class="resultat resultat-rang" aria-live="polite">
 <div class="medailles">{% for r in site.data.rangs %}<div data-rang="{{ forloop.index0 }}" data-nom="{{ r.nom }}" data-titre="{{ r.titre }}" hidden>{% include medaille.svg rang=forloop.index0 %}</div>{% endfor %}</div>
 <div class="rang-texte"><p class="rang-nom" data-r="nom">Argent</p><p data-r="detail"></p><div class="jauge"><i data-r="jauge"></i></div><p class="petit" data-r="suite"></p></div></div>
+<div class="actions"><button type="button" class="btn btn-or" data-depart>Partir de ce rang</button><button type="button" class="btn btn-blanc" data-carte>Partager ma carte</button></div>
+<p class="petit" data-carte-etat role="status"></p>
 </form>

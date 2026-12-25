@@ -1,0 +1,14 @@
+# Barème d'XP. Modifie les chiffres ici : le tableau et la démo suivent.
+serie: 40
+seance: 150
+repas: 15
+perf_min: 50
+perf_par_rang: 50
+boss: 200
+bareme:
+  - {action: "Série cochée", gain: "+40"}
+  - {action: "Séance terminée", gain: "+150"}
+  - {action: "Performance ajoutée", gain: "+50 à +350"}
+  - {action: "Monstre de la semaine vaincu", gain: "+200"}
+  - {action: "Semaine complète, la Flamme grandit", gain: "+100"}
+  - {action: "Repas pris en photo", gain: "+15"}

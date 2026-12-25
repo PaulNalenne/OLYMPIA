@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1038">
 <link rel="icon" type="image/png" href="/assets/img/icone-192.png"><link rel="apple-touch-icon" href="/assets/img/icone-192.png">
-<link rel="preload" href="/assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/caesar-dressing-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 <script src="/assets/js/site.js" defer></script>
 </head>
@@ -23,13 +23,13 @@
 <a class="marque" href="/"><img src="/assets/img/logo.webp" width="44" height="44" alt="">OLYMPIA</a>
 <button class="menu-bouton" aria-expanded="false" aria-controls="menu">Menu</button>
 <nav id="menu" class="menu" aria-label="Menu principal">
-<a href="/#programmes">Programmes</a><a href="/#rangs">Rangs</a><a href="/#arenes">Compétitions</a><a href="/#nutrition">Nutrition</a><a href="/outils/">Outils</a>
+<a href="/#programmes">Programme et XP</a><a href="/#rangs">Rangs</a><a href="/#arenes">Compétitions</a><a href="/#nutrition">Nutrition</a><a href="/outils/">Outils</a>
 <a class="btn btn-or btn-petit" href="/#sortie">Bientôt disponible</a>
 </nav></div></header>
 <main id="contenu">{{ content }}</main>
 <footer class="pied"><div class="large">
-<div><a class="marque" href="/"><img src="/assets/img/logo.webp" width="44" height="44" alt="">OLYMPIA</a><p>L'application de muscu qui te fait gravir l'Olympe.</p>{% include reseaux.html %}</div>
-<nav aria-label="L'application"><h2>L'application</h2><a href="/#programmes">Programmes</a><a href="/#rangs">Rangs</a><a href="/#arenes">Compétitions</a><a href="/#nutrition">Nutrition</a></nav>
+<div><a class="marque" href="/"><img src="/assets/img/logo.webp" width="44" height="44" alt="">OLYMPIA</a><p>L'application de muscu française qui te fait gravir l'Olympe.</p>{% include reseaux.html %}</div>
+<nav aria-label="L'application"><h2>L'application</h2><a href="/#programmes">Programme et XP</a><a href="/#rangs">Rangs</a><a href="/#arenes">Compétitions</a><a href="/#nutrition">Nutrition</a></nav>
 <nav aria-label="Outils gratuits"><h2>Outils gratuits</h2>{% for o in site.data.outils %}<a href="{{ o.url }}">{{ o.nom }}</a>{% endfor %}</nav>
 </div><p class="large petit">© {{ site.time | date: "%Y" }} OLYMPIA</p></footer>
 </body></html>

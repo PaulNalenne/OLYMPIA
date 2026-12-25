@@ -1,0 +1,19 @@
+# Valeurs approximatives : p/g/l = protéines, glucides, lipides en grammes.
+- id: poulet
+  nom: Poulet, riz, brocoli
+  aliments:
+    - {nom: "Poulet grillé", poids: 150, p: 46, g: 0, l: 5}
+    - {nom: "Riz complet", poids: 180, p: 5, g: 42, l: 2}
+    - {nom: "Brocoli", poids: 120, p: 3, g: 5, l: 1}
+- id: saumon
+  nom: Saumon, pommes de terre
+  aliments:
+    - {nom: "Saumon", poids: 140, p: 31, g: 0, l: 17}
+    - {nom: "Pommes de terre", poids: 220, p: 4, g: 40, l: 0}
+    - {nom: "Salade, huile d'olive", poids: 70, p: 1, g: 3, l: 7}
+- id: vegan
+  nom: Bol végan
+  aliments:
+    - {nom: "Tofu", poids: 150, p: 20, g: 3, l: 12}
+    - {nom: "Quinoa", poids: 160, p: 7, g: 34, l: 3}
+    - {nom: "Avocat", poids: 70, p: 1, g: 2, l: 11}
