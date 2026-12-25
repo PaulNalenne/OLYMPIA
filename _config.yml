@@ -7,7 +7,6 @@ instagram: https://www.instagram.com/olympiafit.fr/
 pseudo: "@olympiafit.fr"
 editeur: Paul Nalenne
 contact: contact@olympiafit.fr
-# Adresse du formulaire Brevo (https://xxxx.sibforms.com/serve/...).
-# Tant qu'elle est vide, le site propose l'inscription en envoyant un e-mail.
-brevo_formulaire: ""
+# Le service qui range les adresses de « Préviens-moi » dans la base OLYMPIA (table attente_sortie).
+inscriptions: https://meowrihzqtbsdcdwsuav.supabase.co/functions/v1/prevenir
 exclude: [README.md, vendor, Gemfile, Gemfile.lock]
