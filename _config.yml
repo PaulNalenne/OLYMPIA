@@ -5,4 +5,9 @@ description: "OLYMPIA, l'application de musculation française inspirée de la G
 tiktok: https://www.tiktok.com/@olympiafit.fr
 instagram: https://www.instagram.com/olympiafit.fr/
 pseudo: "@olympiafit.fr"
+editeur: Paul Nalenne
+contact: contact@olympiafit.fr
+# Adresse du formulaire Brevo (https://xxxx.sibforms.com/serve/...).
+# Tant qu'elle est vide, le site propose l'inscription en envoyant un e-mail.
+brevo_formulaire: ""
 exclude: [README.md, vendor, Gemfile, Gemfile.lock]

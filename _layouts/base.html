@@ -7,6 +7,7 @@
 <title>{{ titre }}{% if page.url != "/" %} | OLYMPIA{% endif %}</title>
 <meta name="description" content="{{ desc | escape }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url | remove: 'index.html' }}">
+{% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="OLYMPIA">
 <meta property="og:title" content="{{ titre | escape }}"><meta property="og:description" content="{{ desc | escape }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url | remove: 'index.html' }}"><meta property="og:image" content="{{ site.url }}/assets/img/partage.jpg">
@@ -31,5 +32,5 @@
 <div><a class="marque" href="/"><img src="/assets/img/logo.webp" width="44" height="44" alt="">OLYMPIA</a><p>L'application de muscu française qui te fait gravir l'Olympe.</p>{% include reseaux.html %}</div>
 <nav aria-label="L'application"><h2>L'application</h2><a href="/#programmes">Programme et XP</a><a href="/#rangs">Rangs</a><a href="/#arenes">Compétitions</a><a href="/#nutrition">Nutrition</a></nav>
 <nav aria-label="Outils gratuits"><h2>Outils gratuits</h2>{% for o in site.data.outils %}<a href="{{ o.url }}">{{ o.nom }}</a>{% endfor %}</nav>
-</div><p class="large petit">© {{ site.time | date: "%Y" }} OLYMPIA</p></footer>
+</div><div class="large pied-bas"><span>© {{ site.time | date: "%Y" }} OLYMPIA</span><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="mailto:{{ site.contact }}">{{ site.contact }}</a></div></footer>
 </body></html>

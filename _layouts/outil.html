@@ -12,5 +12,5 @@ layout: base
 <h2 class="autres">Continuer avec un autre outil</h2>
 <div class="outils-grille">{% for o in site.data.outils %}{% if o.url != page.url %}{% include carte-outil.html o=o %}{% endif %}{% endfor %}</div>
 </div></section>
-<section class="rappel"><div class="large"><div><h2>Bientôt, OLYMPIA fera ces calculs pour toi</h2><p>Suis la création de l'application sur les réseaux.</p>{% include reseaux.html %}</div>{% include kleos.svg pose="salut" %}</div></section>
+<section class="rappel"><div class="large"><div><h2>Bientôt, OLYMPIA fera ces calculs pour toi</h2><p>Kléos peut t'écrire le jour de la sortie.</p><div class="reseaux"><a class="btn btn-or" href="/#sortie">Préviens-moi à la sortie</a></div></div>{% include kleos.svg pose="salut" %}</div></section>
 <script src="/assets/js/outils.js" defer></script>{% if page.url == "/outils/rang/" %}<script src="/assets/js/jeu.js" defer></script>{% endif %}

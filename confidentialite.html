@@ -1,0 +1,21 @@
+---
+layout: texte
+permalink: /confidentialite/
+title: Confidentialité
+description: "Quelles données le site olympiafit.fr utilise, pourquoi, et comment exercer tes droits."
+---
+{% assign brevo = false %}{% if site.brevo_formulaire and site.brevo_formulaire != "" %}{% assign brevo = true %}{% endif %}
+<h2>En bref</h2>
+<ul><li>Pas de publicité, pas de cookie de suivi, pas de mesure d'audience.</li><li>Les calculateurs fonctionnent dans ton navigateur : tes mensurations ne sont jamais envoyées.</li><li>La seule donnée que tu peux nous confier est ton adresse e-mail.</li></ul>
+<h2>Qui est responsable ?</h2>
+<p>{{ site.editeur }}, éditeur du site. Contact : <a href="mailto:{{ site.contact }}">{{ site.contact }}</a></p>
+<h2>L'inscription à la sortie</h2>
+<ul><li><strong>Pourquoi :</strong> te prévenir de la sortie d'OLYMPIA et te donner des nouvelles du projet.</li><li><strong>Sur quelle base :</strong> ton consentement, que tu peux retirer à tout moment.</li><li><strong>Combien de temps :</strong> jusqu'à ta désinscription, et au maximum trois ans après notre dernier échange.</li><li><strong>Qui y a accès :</strong> {% if brevo %}l'éditeur et Brevo, le service français qui envoie les e-mails.{% else %}l'éditeur, qui reçoit ton message dans sa boîte e-mail.{% endif %} Ton adresse n'est ni vendue ni prêtée.</li></ul>
+<p>Pour te désinscrire, {% if brevo %}clique sur le lien présent dans chaque e-mail ou {% endif %}écris à <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>. Si tu as moins de 15 ans, demande l'accord d'un parent avant de t'inscrire.</p>
+<h2>Ce qui reste sur ton appareil</h2>
+<p>La démonstration d'XP enregistre ton nombre de points dans ton navigateur, pour que tu les retrouves à ta prochaine visite. Rien d'autre n'est gardé, et tu peux l'effacer en vidant les données du site.</p>
+<h2>L'hébergement</h2>
+<p>Le site est hébergé par GitHub, aux États-Unis. Comme tout hébergeur, GitHub enregistre l'adresse IP des visiteurs pour des raisons de sécurité. Voir la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">déclaration de confidentialité de GitHub</a>.</p>
+<h2>Tes droits</h2>
+<p>Tu peux demander à consulter, corriger, effacer ou récupérer tes données, ou t'opposer à leur utilisation, en écrivant à <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>. Si la réponse ne te convient pas, tu peux adresser une plainte à la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</p>
+<p class="petit">Dernière mise à jour : 25 décembre 2026.</p>
