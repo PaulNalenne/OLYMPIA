@@ -1,4 +1,4 @@
-// XP, rang, photo, monstre et Kléos. S'appuie sur outils.js (force, lire, fr).
+// XP, rang, photo et monstre. S'appuie sur outils.js (force, lire, fr) et vivant.js (Kleos).
 const $ = (s, z = document) => z.querySelector(s);
 const PALIERS = [0, 1000, 2500, 5000, 9000, 15000, 25000]; // XP pour entrer dans chaque rang
 const DIVISIONS = ['III', 'II', 'I'];
@@ -34,12 +34,7 @@ if (panneau) {
   };
   const feter = () => {
     panneau.classList.remove('promo'); void panneau.offsetWidth; panneau.classList.add('promo');
-    panneau.querySelectorAll('.confetti').forEach((c) => c.remove());
-    for (let i = 0; i < 26; i++) {
-      const c = document.createElement('i'); c.className = 'confetti';
-      c.style.cssText = `left:${Math.random() * 100}%;background:${['#ffbf1f', '#ff7a1a', '#7cbf3a', '#5cc4ff'][i % 4]};animation-delay:${Math.random() * 0.5}s`;
-      c.addEventListener('animationend', () => c.remove()); panneau.append(c);
-    }
+    Kleos.pluie(panneau);
   };
   ajouterXP = (gain, raison) => {
     const avant = position(xp); xp += gain; memoire.ecrire(xp); afficher();
@@ -164,26 +159,23 @@ if (photo) {
 // Monstre de la semaine
 const boss = $('[data-boss]');
 if (boss) {
-  let vie = 5000; const bouton = $('[data-frapper]'), etat = $('[data-boss-etat]');
+  let vie = 5000; const bouton = $('[data-frapper]'), etat = $('[data-boss-etat]'), monstre = $('.cyclope', boss);
   const cris = ['Aïe ! 1 000 kg dans les dents.', 'Il recule. Encore !', 'Il cherche ses lunettes. Enfin, sa lunette.', 'Il vacille. Une dernière série !'];
   const maj = () => { $('[data-vie]').textContent = `${fr(vie)} PV`; $('[data-vie-jauge]').style.width = `${vie / 50}%`; boss.classList.toggle('ko', !vie); bouton.textContent = vie ? 'Frapper : 100 kg × 10' : 'Appeler un autre monstre'; };
-  bouton.addEventListener('click', () => {
-    if (boss.offsetHeight < innerHeight - 90) montrer(boss); else montrer(etat, $('.boss-vie')); // petit écran : on garde le bouton
+  const frapper = () => {
     if (!vie) { vie = 5000; etat.textContent = 'Il est revenu. Et il est vexé.'; maj(); return; }
     vie -= 1000; boss.classList.remove('coup'); void boss.offsetWidth; boss.classList.add('coup');
+    const vol = document.createElement('i'), m = monstre.getBoundingClientRect(), b = boss.getBoundingClientRect();
+    vol.className = 'envol'; vol.textContent = '−1 000'; vol.style.cssText = `left:${m.left - b.left}px;top:${m.top - b.top + m.height * 0.12}px;width:${m.width * 0.42}px`;
+    vol.addEventListener('animationend', () => vol.remove()); boss.append(vol);
     etat.textContent = vie ? cris[4 - vie / 1000] : `Le Cyclope est à terre ! +${R.boss} XP pour toute la salle.`;
     if (!vie) ajouterXP(R.boss, 'Cyclope vaincu');
     maj();
+  };
+  bouton.addEventListener('click', () => {
+    if (boss.offsetHeight < innerHeight - 90) montrer(boss); else montrer(etat, $('.boss-vie')); // petit écran : on garde le bouton
+    frapper();
   });
+  monstre.addEventListener('click', frapper); // on peut aussi frapper le monstre lui-même
   maj();
-}
-
-// Kléos
-const bulle = $('[data-bulle]');
-if (bulle) {
-  const mots = ['Ta barre m\'a demandé de tes nouvelles.', 'Record battu ? Héraclès vient de te suivre.', 'Dors bien. Même Atlas pose le ciel parfois.', 'Le jour des jambes, c\'est aujourd\'hui. L\'oracle l\'a dit.', 'Encore une série. Après, promis, une série.', 'Les brocolis comptent. Je les ai vus dans l\'assiette, hein.'];
-  let i = 0; 
-  const bouton = $('[data-parler]'), zone = bulle.parentElement;
-  const parler = () => { i = (i + 1) % mots.length; bulle.textContent = mots[i]; montrer(zone, bouton); };
-  bouton.addEventListener('click', parler); zone.addEventListener('click', parler); // toucher Kléos marche aussi
 }

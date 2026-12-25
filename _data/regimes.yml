@@ -1,5 +1,5 @@
-# Journées d'exemple. p/g/l = protéines, glucides, lipides en grammes.
-- {id: omnivore, nom: Omnivore, p: 160, g: 270, l: 76, matin: "Flocons d'avoine, skyr, banane", midi: "Poulet, riz complet, brocoli", snack: "Fromage blanc, amandes", soir: "Saumon, pommes de terre, salade"}
-- {id: vegetarien, nom: Végétarien, p: 140, g: 295, l: 73, matin: "Omelette, pain complet, orange", midi: "Lentilles, feta, boulgour", snack: "Skyr, miel, noix", soir: "Tofu sauté, nouilles, légumes"}
-- {id: vegan, nom: Végan, p: 130, g: 310, l: 71, matin: "Porridge au soja, beurre de cacahuète", midi: "Tempeh, quinoa, poivrons", snack: "Shake de pois, dattes", soir: "Chili de haricots rouges, riz"}
-- {id: sans-gluten, nom: Sans gluten, p: 155, g: 275, l: 75, matin: "Œufs, galettes de riz, kiwi", midi: "Dinde, sarrasin, courgettes", snack: "Yaourt grec, noisettes", soir: "Cabillaud, patate douce, épinards"}
+# Journées d'exemple. p/g/l = protéines, glucides, lipides en grammes. bulle = ce que dit Kléos.
+- {id: omnivore, nom: Omnivore, p: 160, g: 270, l: 76, matin: "Flocons d'avoine, skyr, banane", midi: "Poulet, riz complet, brocoli", snack: "Fromage blanc, amandes", soir: "Saumon, pommes de terre, salade", bulle: "Du saumon ce soir ? Poséidon valide."}
+- {id: vegetarien, nom: Végétarien, p: 140, g: 295, l: 73, matin: "Omelette, pain complet, orange", midi: "Lentilles, feta, boulgour", snack: "Skyr, miel, noix", soir: "Tofu sauté, nouilles, légumes", bulle: "Lentilles et feta. On se croirait chez moi."}
+- {id: vegan, nom: Végan, p: 130, g: 310, l: 71, matin: "Porridge au soja, beurre de cacahuète", midi: "Tempeh, quinoa, poivrons", snack: "Shake de pois, dattes", soir: "Chili de haricots rouges, riz", bulle: "130 g de protéines sans viande. Respect."}
+- {id: sans-gluten, nom: Sans gluten, p: 155, g: 275, l: 75, matin: "Œufs, galettes de riz, kiwi", midi: "Dinde, sarrasin, courgettes", snack: "Yaourt grec, noisettes", soir: "Cabillaud, patate douce, épinards", bulle: "Sans gluten, mais pas sans muscles."}

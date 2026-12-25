@@ -1,12 +1,12 @@
 // Page Contact : prépare l'e-mail, que le visiteur envoie depuis sa propre boîte.
-const f = document.querySelector('[data-contact]'), adresse = f.dataset.adresse, etat = f.querySelector('[data-etat]');
+const f = document.querySelector('[data-contact]'), adresse = f.dataset.adresse, etat = f.querySelector('[data-etat]'), coach = Kleos.de('.contact');
 const sujet = () => f.querySelector('[name=sujet]:checked');
 
 function adapter() {
   const s = sujet(), probleme = s.value === 'probleme';
   f.querySelectorAll('[data-probleme]').forEach((x) => { x.hidden = !probleme; });
   f.message.placeholder = s.dataset.aide;
-  document.querySelector('[data-bulle-contact]').textContent = s.dataset.bulle;
+  if (coach.base !== s.dataset.bulle) coach.dire('clin', s.dataset.bulle, true);
 }
 
 function preparer() {
@@ -21,7 +21,7 @@ function preparer() {
 }
 
 const lien = (base, o) => base + Object.entries(o).map(([k, v]) => `${k}=${encodeURIComponent(v.replace(/\n/g, '\r\n'))}`).join('&');
-const dire = (t) => { etat.textContent = t; montrer(etat, f.querySelector('.envois')); };
+const dire = (t) => { etat.textContent = t; montrer(etat, f.querySelector('.envois')); coach.dire('saut', 'Relis, envoie, et je m\'en occupe.'); };
 
 f.addEventListener('change', (e) => { if (e.target.name === 'sujet') adapter(); });
 f.addEventListener('submit', (e) => {
