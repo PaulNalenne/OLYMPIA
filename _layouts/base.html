@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% assign titre = page.title | default: "OLYMPIA, la muscu comme aux Jeux" %}{% assign desc = page.description | default: site.description %}
+{% assign titre = page.title | default: "OLYMPIA - La muscu comme aux Jeux" %}{% assign desc = page.description | default: site.description %}
 <title>{{ titre }}{% if page.url != "/" %} | OLYMPIA{% endif %}</title>
 <meta name="description" content="{{ desc | escape }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url | remove: 'index.html' }}">
