@@ -1,5 +1,5 @@
-{% assign r = site.data.rangs[include.rang] %}<svg class="medaille" viewBox="0 0 200 200" aria-hidden="true">
-{% if r.niveau == 6 %}<g fill="#ffd95c">{% for a in (0..11) %}<path transform="rotate({{ a | times: 30 }} 100 100)" d="M90 14 100-2 110 14Z"/>{% endfor %}</g>{% endif %}
-<circle cx="100" cy="104" r="88" fill="{{ r.c3 }}"/><circle cx="100" cy="98" r="88" fill="{{ r.c2 }}"/><circle cx="100" cy="98" r="74" fill="#2b1764"/>
-<g transform="translate(100 {% if r.niveau == 0 %}54{% else %}78{% endif %}) scale({% if r.niveau > 2 %}.37{% elsif r.niveau == 0 %}.38{% else %}.4{% endif %})">{% include casque.svg niveau=r.niveau c1=r.c1 c2=r.c2 c3=r.c3 %}</g>
-</svg>
+{% assign r = site.data.rangs[include.rang] %}{% assign n = r.niveau %}{% if n < 2 %}{% assign casquette = n %}{% elsif n < 4 %}{% assign casquette = n | minus: 1 %}{% else %}{% assign casquette = 3 %}{% endif %}<svg class="medaille" viewBox="0 0 200 200" aria-hidden="true">
+{% if n > 5 %}{% include parure.svg niveau=n %}<g transform="translate(14 16) scale(.86)">{% endif %}
+<circle cx="100" cy="104" r="88" fill="{{ r.c3 }}"/><circle cx="100" cy="98" r="88" fill="{{ r.c2 }}"/><path fill="{{ r.c1 }}" opacity=".75" d="M100 10A88 88 0 0 0 12 98 88 88 0 0 0 38 160L162 36A88 88 0 0 0 100 10Z"/><circle cx="100" cy="98" r="74" fill="{% if n == 9 %}#140831{% else %}#2b1764{% endif %}"/><path fill="#fff" opacity=".08" d="M100 24A74 74 0 0 0 26 98 74 74 0 0 0 48 150L152 46A74 74 0 0 0 100 24Z"/>
+<g transform="translate(100 {% if n == 0 %}54{% else %}78{% endif %}) scale({% if casquette > 2 %}.37{% elsif n == 0 %}.38{% else %}.4{% endif %})">{% include casque.svg niveau=casquette c1=r.c1 c2=r.c2 c3=r.c3 %}</g>
+{% if n > 5 %}</g>{% endif %}</svg>

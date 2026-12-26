@@ -1,8 +1,9 @@
 // XP, rang, photo et monstre. S'appuie sur outils.js (force, lire, fr) et vivant.js (Kleos).
 const $ = (s, z = document) => z.querySelector(s);
-const PALIERS = [0, 1000, 2500, 5000, 9000, 15000, 25000]; // XP pour entrer dans chaque rang
+const PALIERS = window.OLYMPIA?.paliers ?? [0, 2000, 6000, 14000, 28000, 50000, 80000]; // XP pour entrer dans chaque rang
+const DERNIER = PALIERS.length - 1;
 const DIVISIONS = ['III', 'II', 'I'];
-const DEPART = 4720, CLE = 'olympia-xp';
+const DEPART = 27720, CLE = 'olympia-xp-12'; // la première séance fait passer Or
 const R = window.OLYMPIA?.xp;
 
 const memoire = {
@@ -12,7 +13,7 @@ const memoire = {
 
 function position(xp) {
   const n = PALIERS.filter((p) => xp >= p).length - 1;
-  if (n === 6) return { n, d: 0, debut: PALIERS[6], fin: null };
+  if (n === DERNIER) return { n, d: 0, debut: PALIERS[n], fin: null };
   const borne = (d) => Math.round(PALIERS[n] + ((PALIERS[n + 1] - PALIERS[n]) * d) / 3);
   const d = [1, 2].filter((x) => xp >= borne(x)).length;
   return { n, d, debut: borne(d), fin: borne(d + 1) };
@@ -22,7 +23,7 @@ const panneau = $('[data-panneau]');
 let xp = memoire.lire(), ajouterXP = () => {};
 if (panneau) {
   const medailles = [...panneau.querySelectorAll('[data-m]')], annonce = $('[data-xp-annonce]'), journal = $('[data-xp-journal]');
-  const nom = (n, d) => medailles[n].dataset.nom + (n === 6 ? '' : ` ${DIVISIONS[d]}`);
+  const nom = (n, d) => medailles[n].dataset.nom + (n === DERNIER ? '' : ` ${DIVISIONS[d]}`);
   const afficher = () => {
     const { n, d, debut, fin } = position(xp);
     medailles.forEach((m, i) => { m.hidden = i !== n; });
@@ -64,7 +65,7 @@ if (panneau) {
   });
   $('[data-perf]').addEventListener('submit', (e) => {
     e.preventDefault(); const v = lire(e.target), f = force(v);
-    ajouterXP(Math.round(R.perf_min + R.perf_par_rang * (f.n + f.part)), `${e.target.exo.selectedOptions[0].text}, ${fr(v.charge, 1)} kg × ${v.reps}`);
+    ajouterXP(Math.round(R.perf_min + R.perf_par_rang * (f.n + f.part)), enPerf(e.target));
     montrer(panneau, e.submitter);
   });
   $('[data-xp-zero]').addEventListener('click', () => {
@@ -85,15 +86,15 @@ document.querySelectorAll('[data-outil=rang]').forEach((f) => {
   $('[data-depart]', f).addEventListener('click', () => {
     if (!f.reportValidity()) return;
     const { n, part } = force(lire(f));
-    memoire.ecrire(n === 6 ? PALIERS[6] : Math.floor(PALIERS[n] + part * (PALIERS[n + 1] - PALIERS[n])));
+    memoire.ecrire(n === 6 ? PALIERS[6] - 1 : Math.floor(PALIERS[n] + part * (PALIERS[n + 1] - PALIERS[n])));
     if (panneau) dispatchEvent(new Event('olympia-depart')); else location.href = '/#demo-xp';
   });
   $('[data-carte]', f).addEventListener('click', async () => {
     if (!f.reportValidity()) return;
     etat.textContent = 'Kléos sculpte ta carte…'; montrer(etat, f.querySelector('[data-carte]'));
     try {
-      const v = lire(f), m = $('[data-rang]:not([hidden])', f);
-      const image = await carte(m, `${f.exo.selectedOptions[0].text}, ${fr(v.charge, 1)} kg × ${v.reps}`);
+      const m = $('[data-rang]:not([hidden])', f);
+      const image = await carte(m, enPerf(f));
       const fichier = new File([image], 'mon-rang-olympia.png', { type: 'image/png' });
       if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [fichier] })) {
         await navigator.share({ files: [fichier] }); etat.textContent = 'Carte prête. Pense à taguer @olympiafit.fr.';
