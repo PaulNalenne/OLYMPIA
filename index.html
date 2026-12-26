@@ -99,6 +99,22 @@ classe: accueil
 <button type="button" class="btn btn-violet" data-parler>Faire parler Kléos</button></div>
 {% include coach.html role="conseils" pose="muscle" mot="Ta barre m'a demandé de tes nouvelles." %}</div></section>
 
+<section id="coach" class="bloc dore"><div class="large">
+<div class="intro"><h2>Et un vrai coach, si tu veux</h2><p class="chapo">Un coach te plaît ? Contacte-le depuis sa fiche. Il t'envoie sa demande, tu l'acceptes, et votre espace s'ouvre dans l'application.</p></div>
+<div class="onglets" data-onglets><div role="tablist" aria-label="Le coaching"><button role="tab" id="t-ecrit" aria-controls="p-ecrit" aria-selected="true">Il t'écrit</button><button role="tab" id="t-note" aria-controls="p-note" aria-selected="false">Il note tes exercices</button><button role="tab" id="t-filme" aria-controls="p-filme" aria-selected="false">Tu te filmes</button></div>
+<div class="arene coaching" role="tabpanel" id="p-ecrit" aria-labelledby="t-ecrit"><div><h3>Tout dans la même conversation</h3><p>Messages, photos, programme, plan repas, défis : ton coach envoie, et tu le ranges chez toi d'un seul geste. Tu choisis ce qu'il voit, et tu arrêtes quand tu veux.</p></div>
+<div class="causette" data-causette><div class="causette-tete"><span class="tete" aria-hidden="true">{% include icone.svg nom="casque" %}</span><p><strong>Coach Cid</strong><span>En ligne</span></p></div>
+<div class="causette-fil"><p class="dit">Salut ! J'ai regardé ta dernière séance. Tes jambes ont faim de travail.<small>18:02</small></p><p class="dit moi">Encore les jambes ?<small>18:04 ✓✓</small></p>
+<div class="dit colis"><div class="colis-haut">{% include icone.svg nom="parchemin" %}<p><span>Programme</span><strong>Force, 3 jours</strong></p><b class="sceau" data-sceau hidden>Installé</b></div><div class="colis-bas"><ul><li>Poussée</li><li>Tirage</li><li>Jambes</li></ul><button type="button" class="btn btn-petit" data-prendre>Prendre ce programme</button></div></div>
+<div role="status"><p class="dit moi" data-merci hidden>C'est dans mes programmes. Merci coach !<small>18:05 ✓✓</small></p></div></div></div></div>
+<div class="arene coaching" role="tabpanel" id="p-note" aria-labelledby="t-note"><div><h3>Le bon conseil, au bon moment</h3><p>Une phrase à côté de chaque exercice, que tu relis pendant ta séance. Ton coach et toi êtes les seuls à la voir. Envoie-lui jusqu'à trois vidéos par séance, il te corrige.</p></div>
+<ol class="feuille"><li><b>Développé couché</b><span>4 × 8 à 12</span><q>Descends en trois secondes, puis pousse fort.</q></li><li><b>Développé militaire</b><span>3 × 8 à 12</span></li><li><b>Élévations latérales</b><span>3 × 12 à 15</span><q>Moins lourd, mais sans élan.</q></li></ol></div>
+<div class="arene coaching" role="tabpanel" id="p-filme" aria-labelledby="t-filme"><div><h3>Ta perf, prête à publier</h3><p>Avec ou sans coach, filme ta série pendant la séance. Elle sort dans un cadre grec, avec ta charge et ton rang. Tu n'as plus qu'à la poster.</p>
+<fieldset class="segments" data-cadres><legend>Essaie un cadre</legend>{% assign cadres = "temple,Temple|nuit,Nuit|marbre,Marbre|feu,Feu" | split: "|" %}{% for x in cadres %}{% assign c = x | split: "," %}<label><input type="radio" name="cadre" value="{{ c[0] }}" autocomplete="off"{% if forloop.first %} checked{% endif %}><span>{{ c[1] }}</span></label>{% endfor %}</fieldset></div>
+<div class="perf" data-cadre="temple"><div class="perf-vue"><i class="marque" aria-hidden="true">Olympia</i>{% include kleos.svg pose="barre" %}<div class="perf-plaque"><b>Développé militaire</b><strong>60 kg × 6</strong><span>Toi, rang Or</span></div><p>Made by <i class="marque">Olympia</i></p></div></div></div></div>
+<p class="petit centre">Conversation et performances fictives, pour l'exemple. Un coach ne remplace pas un médecin.</p>
+</div></section>
+
 <section id="legende" class="bloc"><div class="large">
 <div class="intro"><h2>De quoi revenir demain</h2><p class="chapo">La motivation passe. Une bonne légende, ça se poursuit.</p></div>
 <div class="legendes">
