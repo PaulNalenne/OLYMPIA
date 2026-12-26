@@ -180,3 +180,8 @@ if (boss) {
   monstre.addEventListener('click', frapper); // on peut aussi frapper le monstre lui-même
   maj();
 }
+
+// Le coaching : ranger le programme reçu, et choisir le cadre de sa vidéo.
+const colis = $('[data-prendre]');
+colis?.addEventListener('click', () => { colis.disabled = true; colis.textContent = 'Dans tes programmes'; $('[data-sceau]').hidden = $('[data-merci]').hidden = false; });
+$('[data-cadres]')?.addEventListener('change', (e) => { $('[data-cadre]').dataset.cadre = e.target.value; });
