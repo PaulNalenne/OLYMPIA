@@ -14,7 +14,7 @@ classe: accueil
 {% include nuage.html classe="n1" %}{% include nuage.html classe="n2" %}
 <div class="large hero-contenu"><div class="hero-texte">
 <h1>Gravis l'Olympe, une série à la fois.</h1>
-<p>Termine ta séance, gagne de l'XP et grimpe les sept rangs. Prends ton assiette en photo, ton plan nutrition se remplit tout seul.</p>
+<p>Termine ta séance, gagne de l'XP et grimpe les douze rangs. Prends ton assiette en photo, ton plan nutrition se remplit tout seul.</p>
 <div class="actions"><a class="btn btn-or" href="#demo-xp">Gagner mes premiers XP</a><a class="btn btn-contour" href="#simulateur">Découvrir mon rang</a></div>
 </div><div class="parvis coach" data-coach="serie"><div class="parole"><p class="bulle">Moi, c'est Kléos. On grimpe ?</p></div><svg class="temple" viewBox="-142 -64 284 200" aria-hidden="true">{% include temple.svg %}</svg>{% include kleos.svg pose="barre" %}</div></div>
 </section>
@@ -35,14 +35,14 @@ classe: accueil
 <button type="button" class="btn btn-violet" data-finir disabled>Terminer la séance</button></div>
 <form class="xp-carte" role="tabpanel" id="p-perf" aria-labelledby="t-perf" data-perf hidden>
 <fieldset class="segments"><legend>Sexe</legend><label><input type="radio" name="sexe" value="h" checked><span>Homme</span></label><label><input type="radio" name="sexe" value="f"><span>Femme</span></label></fieldset>
-<label class="champ">Exercice<select name="exo"><option value="couche">Développé couché</option><option value="squat">Squat</option><option value="terre">Soulevé de terre</option><option value="militaire">Développé militaire</option></select></label>
-<div class="trio trio-3"><label class="champ">Ton poids<input type="number" inputmode="decimal" name="poids" value="75" min="30" max="250" step="any" required></label><label class="champ">Charge<input type="number" inputmode="decimal" name="charge" value="80" min="1" max="500" step="any" required></label><label class="champ">Reps<input type="number" inputmode="numeric" name="reps" value="6" min="1" max="15" step="1" required></label></div>
+<label class="champ">Exercice<select name="exo"><option value="couche">Développé couché</option><option value="squat">Squat</option><option value="terre">Soulevé de terre</option><option value="militaire">Développé militaire</option><option value="traction">Tractions</option><option value="dips">Dips</option></select></label>
+<div class="trio trio-3"><label class="champ">Ton poids<input type="number" inputmode="decimal" name="poids" value="75" min="30" max="250" step="any" required></label><label class="champ"><span data-charge="Charge">Charge</span><input type="number" inputmode="decimal" name="charge" value="80" min="1" max="500" step="any" required></label><label class="champ">Reps<input type="number" inputmode="numeric" name="reps" value="6" min="1" max="15" step="1" required></label></div>
 <p class="petit">Poids en kilos. Plus la charge est lourde pour ton gabarit, plus tu gagnes d'XP.</p>
 <button class="btn btn-violet">Valider ma perf</button></form></div>
 <div class="xp-panneau" data-panneau tabindex="-1" aria-label="Ta progression">
-<div class="xp-medaille">{% for r in site.data.rangs %}<div data-m="{{ forloop.index0 }}" data-nom="{{ r.nom }}" data-titre="{{ r.titre }}"{% unless forloop.index0 == 2 %} hidden{% endunless %}>{% include medaille.svg rang=forloop.index0 %}</div>{% endfor %}</div>
+<div class="xp-medaille">{% for r in site.data.rangs %}<div data-m="{{ forloop.index0 }}" data-nom="{{ r.nom }}" data-titre="{{ r.titre }}"{% unless forloop.index0 == 3 %} hidden{% endunless %}>{% include medaille.svg rang=forloop.index0 %}</div>{% endfor %}</div>
 <div class="xp-infos"><p class="xp-rang" data-xp-rang>Argent I</p><p data-xp-titre>Spartiate</p>
-<div class="jauge jauge-xp"><i data-xp-jauge></i></div><p class="xp-compte"><b data-xp-total>4 720 XP</b><span data-xp-suite></span></p></div>
+<div class="jauge jauge-xp"><i data-xp-jauge></i></div><p class="xp-compte"><b data-xp-total>27 720 XP</b><span data-xp-suite></span></p></div>
 <p class="xp-annonce" data-xp-annonce role="status">Coche une série pour lancer la machine.</p>
 <ul class="xp-journal" data-xp-journal></ul>
 </div></div>
@@ -53,14 +53,14 @@ classe: accueil
 </div></section>
 
 <section id="rangs" class="bloc nuit"><div class="large">
-<div class="intro"><h2>Sept rangs entre toi et les dieux</h2><p class="chapo">Ta force fixe ton rang de départ, selon ton poids de corps. Ensuite, chaque point d'XP te rapproche du suivant.</p></div>
-<ol class="ascension">{% for r in site.data.rangs %}<li>{% include medaille.svg rang=forloop.index0 %}<strong>{{ r.nom }}</strong><span>{{ r.titre }}</span></li>{% endfor %}</ol>
-<div class="simulateur" id="simulateur"><div><h3>Et toi, tu pars d'où ?</h3><p>Entre ta meilleure série récente, puis partage ta carte en story. Les seuils sont indicatifs : ceux de l'application seront affinés avant la sortie.</p></div>{% include form-rang.html %}</div>
+<div class="intro"><h2>Douze rangs entre toi et les dieux</h2><p class="chapo">Ta force fixe ton rang de départ, selon ton poids de corps. Ensuite, chaque point d'XP te rapproche du suivant. Et devant trois portes, il faut la vidéo de ton record pour passer.</p></div>
+<ol class="ascension">{% for r in site.data.rangs %}<li>{% include medaille.svg rang=forloop.index0 %}<strong>{{ r.nom }}</strong><span>{{ r.titre }}</span>{% if r.garde %}<em>Preuve en vidéo</em>{% endif %}</li>{% endfor %}</ol>
+<div class="simulateur" id="simulateur"><div><h3>Et toi, tu pars d'où ?</h3><p>Entre ta meilleure série récente, puis partage ta carte en story. Tractions et dips comptent aussi, lestés ou non. Ta force te place au mieux aux portes de l'Émeraude&nbsp;: au-dessus, ça se gagne à l'entraînement.</p></div>{% include form-rang.html %}</div>
 </div></section>
 <div class="frise" aria-hidden="true"></div>
 
 <section id="arenes" class="bloc"><div class="large">
-<div class="intro"><h2>Trois arènes, un seul but : grimper</h2><p class="chapo">Défie tes potes, défends ta salle, puis vise le classement général.</p></div>
+<div class="intro"><h2>Quatre arènes, un seul but : grimper</h2><p class="chapo">Défie tes potes, défends ta salle, puis vise le classement général.</p></div>
 <div class="onglets" data-onglets><div role="tablist" aria-label="Type de compétition">{% for a in site.data.arenes %}<button role="tab" id="t-{{ a.id }}" aria-controls="p-{{ a.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ a.nom }}</button>{% endfor %}</div>
 {% for a in site.data.arenes %}<div class="arene" role="tabpanel" id="p-{{ a.id }}" aria-labelledby="t-{{ a.id }}"><div><h3>{{ a.titre }}</h3><p>{{ a.texte }}</p></div>
 <ol class="classement">{% for l in a.lignes %}<li{% if l.moi %} class="moi"{% endif %}>{% include medaille.svg rang=l.rang %}<span><strong>{{ l.nom }}</strong>{{ l.detail }}</span><b>{{ l.score }}</b></li>{% endfor %}</ol></div>{% endfor %}</div>
@@ -121,6 +121,6 @@ classe: accueil
 <div class="magasin"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#1cc8ff" d="M10 5V59L37 32Z"/><path fill="#5fd35f" d="M10 5 45 24 37 32Z"/><path fill="#ff5a4f" d="M10 59 45 40 37 32Z"/><path fill="#ffc930" d="M45 24 59 32 45 40 37 32Z"/></svg><span>Bientôt disponible sur<strong>Google Play</strong></span></div></div></div>
 {% include coach.html pose="salut" mot="Je garde les portes. Enfin, j'essaie." %}
 </div></section>
-<script>window.OLYMPIA={xp:{{ site.data.xp | jsonify }},assiettes:{{ site.data.assiettes | jsonify }}}</script>
+<script>window.OLYMPIA={paliers:{{ site.data.rangs | map: 'xp' | jsonify }},xp:{{ site.data.xp | jsonify }},assiettes:{{ site.data.assiettes | jsonify }}}</script>
 <script src="/assets/js/outils.js?v={{ site.time | date: '%s' }}" defer></script>
 <script src="/assets/js/jeu.js?v={{ site.time | date: '%s' }}" defer></script>

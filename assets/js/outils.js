@@ -10,22 +10,44 @@ function energie({ sexe, age, taille, poids, act }) {
   return { base, maintien, seche: Math.max(plancher, maintien - 500), masse: maintien + 300 };
 }
 
-// Seuils indicatifs : 1RM / poids de corps, pour un homme de 75 kg. À ajuster ici.
+// Seuils indicatifs : 1RM / poids de corps, pour un homme de 75 kg. Tractions et dips : corps compris. Mêmes chiffres que dans l'application.
 const SEUILS = {
   couche: [0.5, 0.75, 1, 1.25, 1.55, 1.9],
   squat: [0.7, 1, 1.35, 1.75, 2.15, 2.6],
   terre: [0.9, 1.25, 1.65, 2.05, 2.5, 3],
   militaire: [0.3, 0.45, 0.6, 0.78, 0.97, 1.2],
+  traction: [0.85, 1, 1.17, 1.4, 1.68, 1.98],
+  dips: [0.95, 1.1, 1.32, 1.6, 1.92, 2.28],
 };
-const FEMME = { couche: 0.6, squat: 0.74, terre: 0.76, militaire: 0.64 }; // référence : 60 kg
+const FEMME = { couche: 0.6, squat: 0.74, terre: 0.76, militaire: 0.64, traction: 0.78, dips: 0.78 }; // référence : 60 kg
+
+const AU_CORPS = ['traction', 'dips']; // on y porte son propre corps, avec ou sans lest
 
 // Rang (0 à 6) correspondant à une série, et avancée (0 à 1) vers le suivant
 function force(v) {
-  const max = epley(v.charge, v.reps), ref = v.sexe === 'h' ? 75 : 60;
+  const max = AU_CORPS.includes(v.exo) ? epley(v.poids + v.charge, Math.min(v.reps, 20)) : epley(v.charge, v.reps), ref = v.sexe === 'h' ? 75 : 60;
   const kg = SEUILS[v.exo].map((s) => s * (v.sexe === 'h' ? 1 : FEMME[v.exo]) * Math.cbrt(ref) * Math.cbrt(v.poids) ** 2);
   const n = kg.filter((k) => max >= k).length, bas = n ? kg[n - 1] : 0;
   return { max, kg, n, part: n === 6 ? 0 : (max - bas) / (kg[n] - bas) };
 }
+// « Squat, 100 kg × 5 », « Tractions, 12 répétitions » ou « Dips, +20 kg × 5 »
+function enPerf(f) {
+  const v = lire(f), nom = f.exo.selectedOptions[0].text;
+  if (!AU_CORPS.includes(v.exo)) return `${nom}, ${fr(v.charge, 1)} kg × ${v.reps}`;
+  return v.charge ? `${nom}, +${fr(v.charge, 1)} kg × ${v.reps}` : `${nom}, ${v.reps} répétition${v.reps > 1 ? 's' : ''}`;
+}
+// Tractions et dips : la charge devient un lest, qui peut être nul
+document.querySelectorAll('form').forEach((f) => {
+  const mot = f.querySelector('[data-charge]'); if (!mot) return;
+  const garde = {}; let avant = f.exo.value;
+  const adapter = () => {
+    const corps = AU_CORPS.includes(f.exo.value), etait = AU_CORPS.includes(avant); avant = f.exo.value;
+    mot.textContent = corps ? mot.dataset.charge.replace('Charge', 'Lest') : mot.dataset.charge;
+    f.charge.min = corps ? 0 : 1; f.reps.max = corps ? 100 : 15;
+    if (corps !== etait) { garde[etait] = [f.charge.value, f.reps.value]; [f.charge.value, f.reps.value] = garde[corps] ?? [0, 8]; }
+  };
+  f.exo.addEventListener('input', adapter); adapter(); // avant le calcul, qui suit le même événement
+});
 const lire = (f) => Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, x !== '' && !isNaN(x) ? +x : x]));
 
 const OUTILS = {
@@ -35,9 +57,10 @@ const OUTILS = {
     m.forEach((x, i) => { x.hidden = i !== n; });
     const s = (k, t) => { f.querySelector(`[data-r=${k}]`).textContent = t; };
     s('nom', `${m[n].dataset.nom}, ${m[n].dataset.titre}`);
-    s('detail', `1RM estimé : ${fr(max, 1)} kg, soit ${fr(max / v.poids, 2)} × ton poids.`);
+    const corps = AU_CORPS.includes(v.exo);
+    s('detail', `1RM estimé\u00a0: ${fr(max, 1)} kg${corps ? ' corps compris' : ''}, soit ${fr(max / v.poids, 2)} × ton poids.`);
     f.querySelector('[data-r=jauge]').style.width = `${n === 6 ? 100 : part * 100}%`;
-    s('suite', n === 6 ? 'Tu es au sommet. Garde une place à Zeus.' : `Encore ${fr(Math.max(0.5, Math.ceil((kg[n] - max) * 2) / 2), 1)} kg de 1RM pour viser ${m[n + 1].dataset.nom}.`);
+    s('suite', n === 6 ? 'Niveau Émeraude : dans l\'application, une vidéo te fera entrer. La suite se gagne à l\'entraînement.' : `Encore ${fr(Math.max(0.5, Math.ceil((kg[n] - max) * 2) / 2), 1)} kg de ${corps ? 'force' : '1RM'} pour viser ${m[n + 1].dataset.nom}.`);
   },
   '1rm'(v) {
     const m = epley(v.charge, v.reps);

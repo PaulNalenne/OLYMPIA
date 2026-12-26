@@ -1,8 +1,13 @@
-# Les 7 rangs, du plus bas au plus haut. c1 = clair, c2 = moyen, c3 = foncé.
-- {nom: Argile, titre: Néophyte, niveau: 0, c1: "#e9b89a", c2: "#cf8a66", c3: "#a9613f"}
-- {nom: Bronze, titre: Hoplite, niveau: 1, c1: "#f0b27a", c2: "#cd7f3f", c3: "#96531f"}
-- {nom: Argent, titre: Spartiate, niveau: 2, c1: "#f4f6fb", c2: "#c3cbdc", c3: "#8d98b3"}
-- {nom: Or, titre: Héros, niveau: 3, c1: "#ffe68a", c2: "#ffbf1f", c3: "#f08a00"}
-- {nom: Platine, titre: Titan, niveau: 4, c1: "#d3fff2", c2: "#6fdcc4", c3: "#2ba38d"}
-- {nom: Diamant, titre: Demi-dieu, niveau: 5, c1: "#d6f3ff", c2: "#5cc4ff", c3: "#1c86d8"}
-- {nom: Olympien, titre: Divinité, niveau: 6, c1: "#fff2b0", c2: "#ffb81c", c3: "#ff6a13"}
+# Les 12 rangs, du plus bas au plus haut. garde = une vidéo validée ouvre la porte. xp = ce qu'il faut pour y entrer. c1 = clair, c2 = moyen, c3 = foncé. Mêmes chiffres que dans l'application.
+- {nom: Argile, titre: Néophyte, niveau: 0, xp: 0, c1: "#e9b89a", c2: "#cf8a66", c3: "#a9613f"}
+- {nom: Bronze, titre: Hoplite, niveau: 1, xp: 2000, c1: "#f0b27a", c2: "#cd7f3f", c3: "#96531f"}
+- {nom: Fer, titre: Lutteur, niveau: 2, xp: 6000, c1: "#b6c1d3", c2: "#7d8aa5", c3: "#4b5672"}
+- {nom: Argent, titre: Spartiate, niveau: 3, xp: 14000, c1: "#f8faff", c2: "#ccd4e6", c3: "#93a0bd"}
+- {nom: Or, titre: Héros, niveau: 4, xp: 28000, c1: "#ffe68a", c2: "#ffbf1f", c3: "#f08a00"}
+- {nom: Platine, titre: Titan, niveau: 5, xp: 50000, c1: "#d3fff2", c2: "#6fdcc4", c3: "#2ba38d"}
+- {nom: Émeraude, titre: Centaure, niveau: 6, garde: true, xp: 80000, c1: "#c3ffb8", c2: "#3ecb62", c3: "#13823b"}
+- {nom: Rubis, titre: Minotaure, niveau: 7, xp: 120000, c1: "#ffc4c0", c2: "#f23a4c", c3: "#a80f2a"}
+- {nom: Diamant, titre: Demi-dieu, niveau: 8, xp: 170000, c1: "#d6f3ff", c2: "#5cc4ff", c3: "#1c86d8"}
+- {nom: Obsidienne, titre: Cerbère, niveau: 9, garde: true, xp: 230000, c1: "#dccbff", c2: "#8a5cf0", c3: "#43209c"}
+- {nom: Orichalque, titre: Colosse, niveau: 10, xp: 300000, c1: "#ffdaf4", c2: "#ff74cd", c3: "#b9269a"}
+- {nom: Olympien, titre: Divinité, niveau: 11, garde: true, xp: 400000, c1: "#fff2b0", c2: "#ffb81c", c3: "#ff6a13"}

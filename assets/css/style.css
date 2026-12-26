@@ -61,9 +61,10 @@ p{text-wrap:pretty}a{color:inherit}svg{display:block}[hidden]{display:none!impor
 .serie:has(:focus-visible){outline:4px solid #1c9be8}.tel-fin{text-align:center;min-height:3.2em;margin-top:14px;font-weight:600}
 /* rangs */
 .medaille{width:100%;height:auto}
-.ascension{list-style:none;padding:0 0 0;display:grid;grid-template-columns:repeat(7,1fr);gap:12px;text-align:center;align-items:end}
-.ascension li{padding-bottom:calc((var(--i,0))*22px);display:grid;justify-items:center}
-.ascension li:nth-child(2){--i:1}.ascension li:nth-child(3){--i:2}.ascension li:nth-child(4){--i:3}.ascension li:nth-child(5){--i:4}.ascension li:nth-child(6){--i:5}.ascension li:nth-child(7){--i:6}
+.ascension{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:26px 12px;text-align:center;align-items:end}
+.ascension li{padding-bottom:calc((var(--i,0))*20px);display:grid;justify-items:center}.ascension li:nth-child(-n+6){order:1}.ascension li:nth-child(n+7){grid-template-rows:auto auto auto 32px}
+.ascension li:nth-child(6n+2){--i:1}.ascension li:nth-child(6n+3){--i:2}.ascension li:nth-child(6n+4){--i:3}.ascension li:nth-child(6n+5){--i:4}.ascension li:nth-child(6n){--i:5}
+.ascension em{font:600 .82rem var(--police);background:var(--or);color:var(--nuit);border-radius:99px;padding:2px 10px;margin-top:6px}
 .ascension .medaille{max-width:132px;transition:transform .2s}.ascension li:hover .medaille{transform:translateY(-6px) rotate(-3deg)}
 .ascension strong{font:700 1.35rem var(--police);margin-top:8px}.ascension span{color:#c9bdf0}
 .sept>:first-child{grid-column:1/-1}
@@ -208,7 +209,8 @@ dl{display:grid;grid-template-columns:70px 1fr;gap:8px 14px}dt{font-weight:700}d
 @media(max-width:900px){
 .menu-bouton{display:block}.menu{display:none;position:absolute;inset:72px 0 auto;background:var(--nuit);padding:8px 20px 24px;flex-direction:column;align-items:stretch;gap:4px}.menu.ouvert{display:flex}.menu a:not(.btn){padding:12px 0;font-size:1.15rem}
 .hero-contenu,.deux,.deux-inverse,.simulateur,.arene,.legendes{grid-template-columns:1fr}.hero-contenu{min-height:0;padding-top:40px;gap:0}.hero-texte{padding-bottom:12px}.hero-texte p{font-size:1.12rem;margin:14px 0 22px}.parvis{width:min(100%,350px);justify-self:center;padding-top:14px}.decor{height:62%}.nuage{top:auto;width:118px;color:#8f7fd0}.n1{left:-30px;bottom:322px}.n2{right:-34px;bottom:366px;width:104px;color:#6a55b8}@keyframes vogue{to{transform:translateX(16px)}}
-.ascension{grid-template-columns:1fr;max-width:420px;margin-inline:auto;gap:4px}.ascension li{padding:0;grid-template-columns:92px 1fr;justify-items:start;text-align:left;column-gap:16px;margin-left:calc(var(--i,0)*16px);order:calc(0 - var(--i,0))}.ascension .medaille{grid-row:span 2;width:92px}.ascension strong{align-self:end;margin:0}.ascension span{align-self:start}
+.ascension{grid-template-columns:1fr;max-width:420px;margin-inline:auto;gap:4px}.ascension li,.ascension li:nth-child(n){padding:0;grid-template-rows:none;grid-template-columns:92px 1fr;justify-items:start;text-align:left;column-gap:16px;margin-left:calc(var(--z,0)*20px);order:var(--o,0)}.ascension .medaille{grid-row:span 2;width:92px}.ascension li:has(em) .medaille{grid-row:span 3}.ascension strong{align-self:end;margin:0}.ascension span{align-self:start}.ascension em{margin-top:2px}
+.ascension li:nth-child(1){--o:-1;--z:0}.ascension li:nth-child(2){--o:-2;--z:1}.ascension li:nth-child(3){--o:-3;--z:2}.ascension li:nth-child(4){--o:-4;--z:3}.ascension li:nth-child(5){--o:-5;--z:2}.ascension li:nth-child(6){--o:-6;--z:1}.ascension li:nth-child(7){--o:-7;--z:0}.ascension li:nth-child(8){--o:-8;--z:1}.ascension li:nth-child(9){--o:-9;--z:2}.ascension li:nth-child(10){--o:-10;--z:3}.ascension li:nth-child(11){--o:-11;--z:2}.ascension li:nth-child(12){--o:-12;--z:1}
 .l-flamme{grid-row:auto}.l-flamme .icone{width:120px}.simulateur{gap:22px;padding:22px 14px;margin-inline:-8px}.resultat-rang{grid-template-columns:84px 1fr;padding:16px}.rang-nom{font-size:1.4rem}
 .banquet .kleos,.sortie .kleos{max-width:280px}.sortie .kleos{max-height:none}.sortie{min-height:0}.sortie .large{grid-template-columns:minmax(0,1fr)}.sortie .large>:first-child{padding-bottom:0}.pied>.large:first-child{grid-template-columns:1fr 1fr}.pied>.large>div{grid-column:1/-1}}
 @media(max-width:480px){.trio{grid-template-columns:1fr 1fr}.actions .btn,.magasin{width:100%}}
